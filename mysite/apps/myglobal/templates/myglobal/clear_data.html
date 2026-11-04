@@ -609,10 +609,8 @@
   <!-- Header -->
   <div class="cd-header">
     <div class="cd-header-left">
-      <div class="cd-header-icon">
-        <i class="fa-solid fa-database"></i>
-      </div>
-      <div class="cd-header-title">
+      
+      <div class="cd-header-title" >
         <h1>System Data &amp; Storage Management</h1>
         <p>Truncate database modules, reset voucher sequences to 0, and inspect or clean offline IndexedDB queues</p>
       </div>
@@ -675,7 +673,7 @@
         </div>
         <div class="truncate-auto-note">
           <i class="fa-solid fa-triangle-exclamation"></i>
-          <span>Auto-clears associated Stock Lots and Stock Ledger</span>
+          <span>Auto-clears associated Stock Ledger</span>
         </div>
       </div>
 
@@ -693,7 +691,7 @@
         </div>
         <div class="truncate-auto-note">
           <i class="fa-solid fa-triangle-exclamation"></i>
-          <span>Auto-clears Stock Lots &amp; Stock Ledger</span>
+          <span>Auto-clears Stock Ledger</span>
         </div>
       </div>
 
@@ -702,12 +700,12 @@
         <div class="truncate-card-header">
           <div class="truncate-checkbox-wrap">
             <input type="checkbox" id="chkStock" class="truncate-checkbox" onchange="syncCardSelection('chkStock', 'cardStock')" onclick="event.stopPropagation()" />
-            <span class="truncate-card-title">Stock Ledger &amp; Lots Only</span>
+            <span class="truncate-card-title">Stock Ledger</span>
           </div>
           <span class="live-count-badge" id="countStock">0</span>
         </div>
         <div class="truncate-card-desc">
-          Resets stock quantities, FIFO valuation lots, and adjustment ledgers without deleting products.
+          Resets stock quantities, FIFO valuation and adjustment ledgers without deleting products.
         </div>
       </div>
 
@@ -744,7 +742,7 @@
         <div class="truncate-card-header">
           <div class="truncate-checkbox-wrap">
             <input type="checkbox" id="chkLedger" class="truncate-checkbox" onchange="syncCardSelection('chkLedger', 'cardLedger')" onclick="event.stopPropagation()" />
-            <span class="truncate-card-title">Financial Ledger</span>
+            <span class="truncate-card-title">General Ledger</span>
           </div>
           <span class="live-count-badge" id="countLedger">0</span>
         </div>
