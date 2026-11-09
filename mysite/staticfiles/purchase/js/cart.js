@@ -43,8 +43,8 @@ export async function preloadCart() {
       });
       countrow = cachedCart.length;
     } else {
-      // Fallback/Migration from sessionStorage if present
-      const sessionData = sessionStorage.getItem("cart");
+      // Fallback/Migration from sessionStorage if present (scoped to this module)
+      const sessionData = sessionStorage.getItem(CART_STORE);
       if (sessionData) {
         cachedCart = JSON.parse(sessionData) || [];
         cachedCartMap.clear();
@@ -55,6 +55,8 @@ export async function preloadCart() {
         await putRecordsBatch(CART_STORE, cachedCart);
       }
     }
+    // Remove legacy ambiguous shared 'cart' key to prevent cross-contamination
+    sessionStorage.removeItem("cart");
     isPreloaded = true;
   } catch (err) {
     console.error("Failed to preload cart from IndexedDB:", err);
@@ -77,8 +79,8 @@ function saveCart(cart) {
   cart.forEach((item) => {
     cachedCartMap.set(String(item.cart_row_id), item);
   });
-  // Write through to sessionStorage for redundancy
-  sessionStorage.setItem("cart", JSON.stringify(cart));
+  // Write through to sessionStorage for redundancy (scoped to this module)
+  sessionStorage.setItem(CART_STORE, JSON.stringify(cart));
   // Write through to IndexedDB asynchronously in background (extremely fast)
   clearStore(CART_STORE)
     .then(() => putRecordsBatch(CART_STORE, cart))
@@ -88,7 +90,7 @@ function saveCart(cart) {
 function getCart() {
   if (cachedCart && cachedCart.length > 0) return cachedCart;
   // If not preloaded yet, read from sessionStorage as immediate sync fallback
-  cachedCart = JSON.parse(sessionStorage.getItem("cart")) || [];
+  cachedCart = JSON.parse(sessionStorage.getItem(CART_STORE)) || [];
   cachedCartMap.clear();
   cachedCart.forEach((item) => {
     cachedCartMap.set(String(item.cart_row_id), item);
@@ -99,6 +101,7 @@ function getCart() {
 function clearCart() {
   cachedCart = [];
   cachedCartMap.clear();
+  sessionStorage.removeItem(CART_STORE);
   sessionStorage.removeItem("cart");
   clearStore(CART_STORE).catch(err => console.error("Error clearing cart in IndexedDB:", err));
 }
@@ -1127,7 +1130,7 @@ function renderCart(cartItems) {
       const row = `
       <tr class="cart-item-row serial-parent-row ${groupClass}" data-group="${groupIdx}" data-row-id="${item.cart_row_id}" style="background: #EFF6FF; border-bottom: none;">
         <td class="desc-cell" style="width: 200px;">
-          <input type="text" value="${item.product_description} (${item.id})" readonly class="input-flat" style="width: 100%; font-weight: 600; color: #1E3A8A; background: transparent;" />
+          <input type="text" value="${window.escapeHTML(`${item.product_description} (${item.id})`)}" readonly class="input-flat" style="width: 100%; font-weight: 600; color: #1E3A8A; background: transparent;" />
           <input type="hidden" value="${item.id}" name="item_id" />
         </td>
         <td style="width: 80px;">

@@ -33,7 +33,7 @@ GlobalSearchModal.init([
         ],
 
         // Exclude items matching these from local results
-        excludeFilters: { active: false },
+        excludeFilters: { active: false, tracking_type:'SERIAL' },
 
         pageSize: 14,
 

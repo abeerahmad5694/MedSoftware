@@ -106,7 +106,7 @@ async function save_bill(e) {
     mapPaymentMode,
   });
 
-  console.log("offline payload===============", payload);
+  // console.log("offline payload===============", payload);
 
   // window.DocumentPrinter.printDocument({
   //   bill_no: null,
@@ -153,14 +153,15 @@ async function save_bill(e) {
       
       
       // console.log('data.....' ,data)
-      
+      // console.log('inside the online...')/
       await window.DocumentPrinter.printDocument({
             bill_no: data.header_voucher_no,
             model_name: "Invoice",
             page_type: window.companyConfigurations?.pos?.default_page_size || "thermal_80",
             document_type: "pos_invoice",
             data_source: "server",
-            renderSource: "server",
+            // renderSource: "local",
+            rendering_source: "local",
             payload: payload,
             allow_multiple_print: true,
             copies: copies,

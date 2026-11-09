@@ -132,10 +132,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
   if(window.SALE_CART_ROW_FIELDS){
-      console.log('foc allowed', window.companyConfigurations?.pos?.foc_allowed);
+      // console.log('foc allowed', window.companyConfigurations?.pos?.foc_allowed);
       if ( !(window.companyConfigurations?.pos?.foc_allowed || false )) {
           delete window.SALE_CART_ROW_FIELDS.foc_qty;
-          console.log('wido', window.SALE_CART_ROW_FIELDS)
+          //console.log('wido', window.SALE_CART_ROW_FIELDS)
       }
 
    }
@@ -148,6 +148,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   selectLastRow();
   load_prv_bill();
   searchInput.focus();
+  GlobalSearchModal.refresh('inventorySearch')
 });
 
 

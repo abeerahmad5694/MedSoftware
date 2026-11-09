@@ -348,7 +348,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (!window.companyConfigurations) {
     await window.loadCompanyConfigurations();
   }
-  console.log("companny name", companyConfigurations?._meta?.company?.name);
+  // console.log("companny name", companyConfigurations?._meta?.company?.name);
   document.getElementById("company-name").textContent =
     companyConfigurations?._meta?.company?.name;
 });

@@ -179,7 +179,7 @@ document.addEventListener("keydown", function (e) {
   );
 
   if (document.activeElement === searchInput) {
-    console.log("iam here ");
+    // console.log("iam here ");
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
 

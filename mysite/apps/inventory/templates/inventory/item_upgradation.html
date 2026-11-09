@@ -928,12 +928,11 @@
         displayColumns: [
           { key: 'inv_id', header: 'ID', width: '70px' },
           { key: 'prod_name', header: 'Product Name' },
-          { key: 'serial_no', header: 'Serial / IMEI', width: '130px' },
-          { key: 'cost', header: 'Cost', width: '90px' },
+          { key: 'serial_no', header: 'Serial No', width: '130px' },
+          { key: 'last_pur_price', header: 'Cost', width: '90px' },
         ],
 
-        excludeFilters: { is_deleted: true },
-        pageSize: 50,
+        excludeFilters: { is_deleted: true, tracking_type: 'SERIAL'},
         onSelect: function (item) {
           fetchAndSetProduct(item.inv_id);
         }
@@ -954,7 +953,7 @@
           { key: 'cost', header: 'Cost', width: '100px' },
           { key: 'bal_qty', header: 'In Stock', width: '80px' },
         ],
-        excludeFilters: { is_deleted: true },
+        excludeFilters: { is_deleted: true, tracking_type: 'SERIAL' },
         pageSize: 50,
         onSelect: function (item) {
           addPartInItem(item);
@@ -975,7 +974,7 @@
           { key: 'prod_name', header: 'Part Name' },
           { key: 'cost', header: 'Cost', width: '100px' },
         ],
-        excludeFilters: { is_deleted: true },
+        excludeFilters: { is_deleted: true , tracking_type: 'SERIAL'},
         pageSize: 50,
         onSelect: function (item) {
           addPartOutItem(item);

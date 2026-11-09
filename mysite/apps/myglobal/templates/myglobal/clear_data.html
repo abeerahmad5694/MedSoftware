@@ -609,9 +609,7 @@
   <!-- Header -->
   <div class="cd-header">
     <div class="cd-header-left">
-      <div class="cd-header-icon">
-        <i class="fa-solid fa-database"></i>
-      </div>
+      
       <div class="cd-header-title">
         <h1>System Data &amp; Storage Management</h1>
         <p>Truncate database modules, reset voucher sequences to 0, and inspect or clean offline IndexedDB queues</p>
@@ -675,7 +673,7 @@
         </div>
         <div class="truncate-auto-note">
           <i class="fa-solid fa-triangle-exclamation"></i>
-          <span>Auto-clears associated Stock Lots and Stock Ledger</span>
+          <span>Auto-clears associated Item Ledger</span>
         </div>
       </div>
 
@@ -693,7 +691,7 @@
         </div>
         <div class="truncate-auto-note">
           <i class="fa-solid fa-triangle-exclamation"></i>
-          <span>Auto-clears Stock Lots &amp; Stock Ledger</span>
+          <span>Auto-clears Item Ledger</span>
         </div>
       </div>
 
@@ -702,12 +700,12 @@
         <div class="truncate-card-header">
           <div class="truncate-checkbox-wrap">
             <input type="checkbox" id="chkStock" class="truncate-checkbox" onchange="syncCardSelection('chkStock', 'cardStock')" onclick="event.stopPropagation()" />
-            <span class="truncate-card-title">Stock Ledger &amp; Lots Only</span>
+            <span class="truncate-card-title">Item Ledger</span>
           </div>
           <span class="live-count-badge" id="countStock">0</span>
         </div>
         <div class="truncate-card-desc">
-          Resets stock quantities, FIFO valuation lots, and adjustment ledgers without deleting products.
+          Resets stock quantities, FIFO valuation and adjustment ledgers without deleting products.
         </div>
       </div>
 
@@ -1266,13 +1264,13 @@
     list.innerHTML = '';
 
     if (document.getElementById('chkInventory')?.checked) {
-      list.innerHTML += `<li>Inventory Items (${(currentCounts.inventory || 0).toLocaleString()} items) + Auto Stock Lots & Ledger</li>`;
+      list.innerHTML += `<li>Inventory Items (${(currentCounts.inventory || 0).toLocaleString()} items) + Auto Item Ledger</li>`;
     }
     if (document.getElementById('chkPurchase')?.checked) {
-      list.innerHTML += `<li>Purchases &amp; Orders (${(currentCounts.purchase || 0).toLocaleString()} bills) + Auto Stock Lots & Ledger</li>`;
+      list.innerHTML += `<li>Purchases &amp; Orders (${(currentCounts.purchase || 0).toLocaleString()} bills) + Auto Item Ledger</li>`;
     }
     if (document.getElementById('chkStock')?.checked && !document.getElementById('chkInventory')?.checked && !document.getElementById('chkPurchase')?.checked) {
-      list.innerHTML += `<li>Stock Lots &amp; Stock Ledger (${(currentCounts.stock_lot || 0).toLocaleString()} lots, ${(currentCounts.stock_ledger || 0).toLocaleString()} entries)</li>`;
+      list.innerHTML += `<li>Item Ledger (${(currentCounts.stock_lot || 0).toLocaleString()} lots, ${(currentCounts.stock_ledger || 0).toLocaleString()} entries)</li>`;
     }
     if (document.getElementById('chkSale')?.checked) {
       list.innerHTML += `<li>Sales &amp; Invoices (${(currentCounts.sale || 0).toLocaleString()} records)</li>`;

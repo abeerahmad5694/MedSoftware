@@ -93,7 +93,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 14px 20px;
-    border-bottom: 2px solid var(--gsm-primary);
+    /* border-bottom: 2px solid var(--gsm-primary); */
     background: var(--color-primary);
     flex-shrink: 0;
     gap: 12px;

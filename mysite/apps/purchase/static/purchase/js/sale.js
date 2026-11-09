@@ -134,6 +134,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   const freightRow = document.getElementById("freight-charges-row");
   const labourRow = document.getElementById("labour-charges-row");
   const unloadRow = document.getElementById("unload-charges-row");
+
+  if( purConfig.freight_charges_allowed === true || purConfig.labour_charges_allowed === true || purConfig.unload_charges_allowed === true){
+    document.getElementById('add-chrg-label').classList.remove('hidden');
+  }
   
   if (freightRow && purConfig.freight_charges_allowed === true) {
     freightRow.classList.remove('hidden');
