@@ -28,9 +28,11 @@ export class InlineSearchWidget {
             displayColumns: config.displayColumns || [],
             excludeFilters: config.excludeFilters || null,
             pageSize: config.pageSize || 15,
+            sortBy: config.sortBy || null,     // e.g. { key: 'inv_id', dir: 'desc' }
 
             onSelect: config.onSelect || function () {},
         };
+        this._currentPage = 0;
 
         this._allItems = [];
         this._filteredItems = [];
@@ -89,25 +91,92 @@ export class InlineSearchWidget {
         const input = document.getElementById(this.cfg.inputId);
         if (!input) return;
 
-        input.addEventListener('keydown', (e) => {
+
+
+
+        document.addEventListener('keydown', (e) => {
+            // Ignore keydowns when gsm-search-input is focused
+    if (document.activeElement?.id === 'gsm-search-input') {
+        return;
+    }
+
             switch (e.key) {
+                // case 'ArrowDown':
+                //     e.preventDefault();
+                //     if (this._selectedIndex < this._pageItems.length - 1) {
+                //         this._selectedIndex++;
+                //         this._updateSelection();
+                //     }
+                //     break;
+                // case 'ArrowUp':
+                //     e.preventDefault();
+                //     if (this._selectedIndex > 0) {
+                //         this._selectedIndex--;
+                //         this._updateSelection();
+                //     }
+                //     break;
                 case 'ArrowDown':
                     e.preventDefault();
+
                     if (this._selectedIndex < this._pageItems.length - 1) {
+                        // Move to next row
                         this._selectedIndex++;
+                        this._updateSelection();
+
+                    } else if (
+                        (this._currentPage + 1) * this.cfg.pageSize <
+                        this._sortedItems.length
+                    ) {
+                        // Last row: move to next page
+                        this._currentPage++;
+                        this._loadPage();
+
+                        // Select first row automatically
+                        this._selectedIndex = 0;
                         this._updateSelection();
                     }
                     break;
+
+
                 case 'ArrowUp':
                     e.preventDefault();
+
                     if (this._selectedIndex > 0) {
+                        // Move to previous row
                         this._selectedIndex--;
+                        this._updateSelection();
+
+                    } else if (this._currentPage > 0) {
+                        // First row: move to previous page
+                        this._currentPage--;
+                        this._loadPage();
+
+                        // Select last row automatically
+                        this._selectedIndex = this._pageItems.length - 1;
                         this._updateSelection();
                     }
                     break;
                 case 'Enter':
                     e.preventDefault();
                     this._confirmSelection();
+                    break;
+
+                case 'PageDown':
+                    e.preventDefault();
+
+                    if ((this._currentPage + 1) * this.cfg.pageSize < this._sortedItems.length) {
+                        this._currentPage++;
+                        this._loadPage();
+                    }
+                    break;
+
+                case 'PageUp':
+                    e.preventDefault();
+
+                    if (this._currentPage > 0) {
+                        this._currentPage--;
+                        this._loadPage();
+                    }
                     break;
             }
         });
@@ -122,12 +191,54 @@ export class InlineSearchWidget {
             this.cfg.primaryKey
         );
 
+        // Apply predefined sort if configured (no effect when sortBy is null)
+        let _sorted = this._filteredItems;
+        if (this.cfg.sortBy && this.cfg.sortBy.key) {
+            const { key, dir } = this.cfg.sortBy;
+            _sorted = [...this._filteredItems].sort((a, b) => {
+                const na = Number(a[key]), nb = Number(b[key]);
+                if (!isNaN(na) && !isNaN(nb)) return dir === 'desc' ? nb - na : na - nb;
+                const sa = String(a[key] ?? '').toLowerCase();
+                const sb = String(b[key] ?? '').toLowerCase();
+                const cmp = sa < sb ? -1 : sa > sb ? 1 : 0;
+                return dir === 'desc' ? -cmp : cmp;
+            });
+        }
+
         // Paginate
-        this._pageItems = this._filteredItems.slice(0, this.cfg.pageSize);
+        // this._pageItems = _sorted.slice(0, this.cfg.pageSize);
+        // Store all sorted results
+        this._sortedItems = _sorted;
+
+        // Reset page
+        this._currentPage = 0;
+
+        // Load current page
+        this._loadPage();
         this._renderResults(query);
         this._updateCount();
         this._updateSelection();
+
+
     }
+
+    _loadPage() {
+    const start = this._currentPage * this.cfg.pageSize;
+
+    this._pageItems = this._sortedItems.slice(
+        start,
+        start + this.cfg.pageSize
+    );
+
+    this._selectedIndex = 0;
+
+    this._renderResults(
+        document.getElementById(this.cfg.inputId)?.value.trim() || ''
+    );
+
+    this._updateCount();
+    this._updateSelection();
+}
 
     /* ── Render Results ───────────────────────────────── */
     _renderResults(query) {
@@ -177,7 +288,7 @@ export class InlineSearchWidget {
                 this._selectedIndex = idx;
                 this._updateSelection();
             });
-            row.addEventListener('dblclick', () => {
+            row.addEventListener('click', () => {
                 this._selectedIndex = idx;
                 this._confirmSelection();
             });
@@ -211,12 +322,25 @@ export class InlineSearchWidget {
     }
 
     /* ── Count Badge ──────────────────────────────────── */
+    // _updateCount() {
+    //     if (!this.cfg.countId) return;
+    //     const el = document.getElementById(this.cfg.countId);
+    //     if (el) {
+    //         const showing = Math.min(this._pageItems.length, this._filteredItems.length);
+    //         el.textContent = `${showing} of ${this._allItems.length}`;
+    //     }
+    // }
     _updateCount() {
         if (!this.cfg.countId) return;
+
         const el = document.getElementById(this.cfg.countId);
+
         if (el) {
-            const showing = Math.min(this._pageItems.length, this._filteredItems.length);
-            el.textContent = `${showing} of ${this._allItems.length}`;
+            const total = this._sortedItems.length;
+            const showing = this._currentPage * this.cfg.pageSize
+                + this._pageItems.length;
+
+            el.textContent = `${showing} of ${total}`;
         }
     }
 

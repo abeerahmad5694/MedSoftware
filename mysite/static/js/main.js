@@ -138,8 +138,10 @@ document.querySelectorAll(".nav-item:not(button)").forEach((item) => {
 
 // ── Keyboard shortcut for search ──
 document.addEventListener("keydown", function (e) {
-  if ((e.ctrlKey || e.metaKey) && e.key === "k") {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
     e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
     const input = document.querySelector(".sb-search input");
     const sb = document.getElementById("sidebar");
     // On mobile, open sidebar first
@@ -148,10 +150,19 @@ document.addEventListener("keydown", function (e) {
       const ov = document.getElementById("mobileOverlay");
       if (ov) ov.classList.add("active");
     }
-    if (input) setTimeout(() => input.focus(), 100);
+    if (input) {
+      input.focus();
+      input.select?.();
+    }
+    return;
   }
   if (e.key === "Escape") {
-    closeThemePanel();
+    const panel = document.getElementById("themePanel");
+    if (panel && panel.classList.contains("open")) {
+      e.preventDefault();
+      e.stopPropagation();
+      closeThemePanel();
+    }
   }
 });
 

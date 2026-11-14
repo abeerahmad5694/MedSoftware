@@ -78,6 +78,13 @@ class InventoryForm(forms.ModelForm):
                     'class': 'hidden',
                     'id': 'product-image-input'
                 })
+                
+            if field_name == 'spax_detail':
+                field.widget = forms.Textarea(attrs={
+                    'class': 'spax-detail-textarea',
+                    'placeholder': 'Enter special details...',
+                    'rows': 4
+                })
         # self.fields['company'].widget.attrs.update({'hidden': True})
         # self.fields['branch'].widget.attrs.update({'hidden': True})
         # self.fields['company'].initial = company

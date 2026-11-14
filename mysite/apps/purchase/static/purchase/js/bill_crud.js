@@ -168,7 +168,7 @@ async function save_bill(event) {
   }
   const payload = result.payload;
 
-  // console.log(payload);
+  console.log(payload);
   
   // console.log('kdsjkjklj')
   const purPageSize = window.companyConfigurations?.purchase?.default_page_size || "thermal_80";

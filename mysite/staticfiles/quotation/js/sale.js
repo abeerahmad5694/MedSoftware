@@ -328,18 +328,29 @@ async function Search_Input_handler(evt) {
   if (evt.key === "Delete") {
     const selectedRow = getSelectedRow();
     if (selectedRow) {
+      evt.preventDefault();
+      evt.stopPropagation();
+      evt.stopImmediatePropagation();
       const rowId = selectedRow.dataset.rowId;
       deleteCartItem(rowId);
+      return;
     }
   }
 
   if (evt.key === "Tab") {
     evt.preventDefault();
+    evt.stopPropagation();
+    evt.stopImmediatePropagation();
     searchInput.value = "";
     if (btnSearch) btnSearch.click();
+    return;
   }
 
   if (evt.key !== "Enter") return;
+  evt.preventDefault();
+  evt.stopPropagation();
+  evt.stopImmediatePropagation();
+
   const query = searchInput.value.trim();
   if (query.startsWith("++") || query.startsWith("#") || query.startsWith("//")) {
     smart_search(query);

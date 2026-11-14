@@ -189,6 +189,8 @@ def save_bill(request):
 
                         cost_dec = Decimal(str(s.get('cost') or 0))
                         sn = str(s.get('serial_no', '')).strip()
+                        
+                        # parent('parent===========',parent)
 
                         child_inv = Inventory(
                             company=user.userprofile.company,
@@ -196,25 +198,30 @@ def save_bill(request):
                             parent_item=parent,
                             is_variant=True,
 
-                            status='IN_STOCK',
-                            prod_name=f"{parent.prod_name} - {str(s.get('processor') or '').strip()}" if sn else f"{parent.prod_name} - {sn}",
-                            prod_name_ur=parent.prod_name_ur,
+                            # status=,
+                            prod_name=f"{parent.prod_name} - {str( parent.processor or s.get('model_no') ).strip()}" if sn else f"{parent.prod_name} - {sn}",
+                            prod_name_ur= parent.prod_name_ur,
                             # alias_name=parent.alias_name,
                             category=parent.category,
                             subcategory=parent.subcategory,
                             brand=parent.brand,
                             manufacturer=parent.manufacturer,
                             base_uom=parent.base_uom,
-                            base_price=parent.base_price,
+                            # base_price=parent.base_price,
                             # cost=cost_dec,
                             # last_pur_price=cost_dec,
+                            
+                            model_no = str( s.get('model_no') or '').strip() or None,
+                            spax_detail = str( s.get('spax_detail') or '').strip() or None,
+                            base_price = s.get('base_price') or 0,
+                            
                             serial_no=sn,
-                            serial_no2=str(s.get('serial_no2') or '').strip() or None,
+                            serial_no2=str( s.get('serial_no2') or '').strip() or None,
                             color=str(s.get('color') or '').strip() or None,
-                            processor=str(s.get('processor') or '').strip() or None,
-                            ram=str(s.get('ram') or '').strip() or None,
-                            storage=str(s.get('storage') or '').strip() or None,
-                            condition=s.get('condition') or 'NEW',
+                            processor=str(parent.processor or s.get('processor') or '').strip() or None,
+                            ram=str(parent.ram or s.get('ram') or '').strip() or None,
+                            storage=str(parent.storage or s.get('storage') or '').strip() or None,
+                            condition= s.get('condition') or None,
                             model_year=str(s.get('model_year') or '').strip() or None,
                             warranty_end=s.get('warranty_end') or None,
                             user=user.username if hasattr(user, 'username') else str(user),
@@ -587,6 +594,7 @@ def get_bill(request,bill_no):
                 "uom": item.uom,
                 'row_expiry_dt': item.row_expiry_dt.strftime('%Y-%m-%d') if item.row_expiry_dt else None,
                 'row_batch_no': item.row_batch_no if item.row_batch_no else None,
+                'tracking_type': getattr(item, 'tracking_type', None),
             })
 
         data_list['items']=item_list

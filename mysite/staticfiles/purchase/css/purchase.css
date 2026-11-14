@@ -206,9 +206,9 @@
     color: var(--text-muted);
     padding: 5px 2px;
     border-bottom: 2px solid var(--border-color);
-    font-weight: 700;
+    font-weight: 900 !important;
     text-transform: uppercase;
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     letter-spacing: 0.5px;
     position: sticky;
     top: 0;

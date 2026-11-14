@@ -179,7 +179,7 @@ function ensureSerialStyles() {
     }
     .serial-sub-table th {
       user-select: none;
-      font-weight: 700;
+      font-weight: 900;
       color: #475569 !important;
       font-size: 11px !important;
       text-transform: uppercase !important;
@@ -188,6 +188,7 @@ function ensureSerialStyles() {
       border-bottom: 1px solid #CBD5E1 !important;
       background-color: #E2E8F0 !important;
       vertical-align: middle;
+      text-align:center !important; 
     }
 
     /* Serial Inner Rows: 36px height, zebra striping with light colors only */
@@ -497,6 +498,11 @@ function getSerialFieldsConfigForCategory(catId) {
       { field_name: "condition", label: "Condition", is_required: true, sort_order: 7 },
       { field_name: "model_year", label: "Model Year", is_required: false, sort_order: 8 },
       { field_name: "warranty_end", label: "Warranty End", is_required: false, sort_order: 9 },
+      { field_name: "model_no", label: "Model no", is_required: false, sort_order: 10 },
+      { field_name: "spax_detail", label: "Spax Detaill", is_required: false, sort_order:11  },
+      { field_name: "base_price", label: "Price", is_required: false, sort_order: 12 },
+
+
     ];
   }
   let filtered = fields
@@ -528,6 +534,10 @@ function createDefaultSerialChild(parentProduct, parentRate = 0) {
     condition: "NEW",
     model_year: "",
     warranty_end: "",
+
+    model_no:0,
+    spax_detail:'',
+    base_price:0,
     cost: defaultCost,
   };
 }
@@ -806,7 +816,7 @@ function addToLocalCart(products) {
         discount_percent_per_item: 0,
         discount: 0,
         amount: Number(defaultChild.cost) || 0,
-        prod_categ: product.category || product.category_id || product.prod_categ || "",
+        prod_categ:  product.category_id || product.category || product.prod_categ || "",
         ...dynamicFields
       };
       cart.push(item);
@@ -1164,7 +1174,7 @@ function renderCart(cartItems) {
       <tr class="cart-item-row" data-row-id="${item.cart_row_id}">
         
         <td class="desc-cell" style="width: 200px;">
-          <input type="text" value="${item.product_description} (${item.id})" readonly class="input-flat" style="width: 100%;" />
+          <input type="text" value="${window.escapeHTML(`${item.product_description} (${item.id})`)}" readonly class="input-flat" style="width: 100%;" />
           <input type="hidden" value="${item.id}" name="item_id" />
         </td>
         <td style="width: 80px;">

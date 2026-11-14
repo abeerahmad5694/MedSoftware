@@ -1,16 +1,78 @@
 import InvHelpers from '/static/inventory/js/services/inventory_helpers.js';
 import { InlineSearchWidget } from '/static/inventory/js/services/inline_search_widget.js';
 
+// document.addEventListener('keydown', function(e) {
+//     if (e.key === 'F2') {
+//         e.preventDefault();
+//         const form = document.getElementById('inventoryForm');
+//         if (form) {
+//             form.requestSubmit();
+//         }
+//     }
+// });
+
+
+// === Inventory Shortcuts - Alt+N/L/C/D + F2 Save ===
 document.addEventListener('keydown', function(e) {
+
+    // --- F2 = Save (your old code, keep it) ---
     if (e.key === 'F2') {
         e.preventDefault();
         const form = document.getElementById('inventoryForm');
         if (form) {
             form.requestSubmit();
         }
+        return;
+    }
+    if (e.key === 'F3') {
+        e.preventDefault();
+        const btn = document.getElementById('viewListBtn');
+        if (btn) btn.click();
+        return;
+    }
+
+    // --- Alt + Key Shortcuts ---
+    // Only work when Alt is pressed, no Ctrl, no Shift
+    if (!e.altKey || e.ctrlKey || e.shiftKey || e.metaKey) {
+        return;
+    }
+
+    const key = e.key.toLowerCase();
+
+    // Alt + N = New - Reload / Clear form
+    if (key === 'n') {
+        e.preventDefault();
+        window.location.reload();
+        return;
+    }
+
+    // Alt + L = List - Click List button
+    if (key === 'l') {
+        e.preventDefault();
+        const btn = document.getElementById('viewListBtn');
+        if (btn) btn.click();
+        return;
+    }
+
+    // Alt + C = Copy - Click Copy button
+    if (key === 'c') {
+        e.preventDefault();
+        const btn = document.getElementById('copySameItemBtn');
+        if (btn) btn.click();
+        return;
+    }
+
+    // Alt + D = Delete - Click Delete button + Confirm
+    if (key === 'd') {
+        e.preventDefault();
+        // Safety: Ask before delete, otherwise staff will delete by mistake
+        if (confirm('Are you sure you want to delete this item?')) {
+            const btn = document.getElementById('delete_inventory_item');
+            if (btn) btn.click();
+        }
+        return;
     }
 });
-
 
 
 document.getElementById('delete_inventory_item').addEventListener('click', function(e) {
@@ -27,7 +89,7 @@ document.getElementById('copySameItemBtn').addEventListener('click', function(e)
 
 document.addEventListener('DOMContentLoaded', async function() {
 
-
+    document.getElementById('id_prod_name').focus(); 
     IndexDBConfig.sync_indexdb('inventory', 'Inventory');
 
     const form = document.getElementById('inventoryForm');
@@ -78,10 +140,12 @@ document.addEventListener('DOMContentLoaded', async function() {
             }]
             : []),
             { key: 'prod_name', header: 'Name' },
-            { key: 'base_price',header: 'Price', width: '70px' },
+            { key: 'category_name',header: 'Category', width: '70px' },
+            { key: 'brand_name',header: 'Brand', width: '70px' },
         ],
         excludeFilters: { active: false },
-        pageSize: 15,
+        pageSize: 23,
+        sortBy: { key: 'inv_id', dir: 'desc' },   // newest items first
 
         onSelect: function (item) {
             InvHelpers.fetchAndFillInventoryData(item.inv_id);
@@ -176,6 +240,8 @@ document.addEventListener('DOMContentLoaded', async function() {
         }
     });
 
+
+    
 
 
 

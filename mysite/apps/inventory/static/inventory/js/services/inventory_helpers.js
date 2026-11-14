@@ -34,7 +34,7 @@ class InventoryHelpers {
 
         // Toggle Variant & Serial Tracking Cards Visibility
         const variantCards = document.getElementById('variantFieldsCard');
-        if (variantCards) {
+        if (variantCards && false) {
             const isVariant = data.is_variant === true || data.is_variant === 'true' || data.is_variant === 1 || data.is_variant === '1';
             if (isVariant) {
                 variantCards.classList.remove('hidden');

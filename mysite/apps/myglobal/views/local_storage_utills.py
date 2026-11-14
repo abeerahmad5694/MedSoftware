@@ -43,7 +43,7 @@ def fetch_full_model(request, app_label, model_name):
         qs = model.objects.filter(**include_in_filter)
         
         if model_name == 'Inventory':
-            qs = qs.select_related('base_uom', 'carton_uom', 'dzn_uom', 'category').order_by('inv_id')
+            qs = qs.select_related('base_uom', 'carton_uom', 'dzn_uom', 'category','brand').order_by('inv_id')
         
         data = []
         for item in qs:
@@ -59,6 +59,7 @@ def fetch_full_model(request, app_label, model_name):
                 d['carton_uom_name'] = str(item.carton_uom) if item.carton_uom else None
                 d['dzn_uom_name'] = str(item.dzn_uom) if item.dzn_uom else None
                 d['category_name'] = str(item.category) if item.category else None
+                d['brand_name'] = str(item.brand) if item.brand else None
                 
                 # 3. Add image URLs as STRING, not file object
                 try:
@@ -105,7 +106,7 @@ def sync_indexdb(request, app_label, model_name):
             # Exclude prod_picture file object, include only name
             fields = [f.name for f in Model._meta.concrete_fields if f.name not in ['prod_picture', 'prod_picture_thumb']]
             # add url fields manually later
-            data = list(items.values(*fields, 'base_uom__name', 'carton_uom__name', 'dzn_uom__name', 'category__name'))
+            data = list(items.values(*fields, 'base_uom_name', 'carton_uom_name', 'dzn_uom_name', 'category_name','brand_name'))
             
             # Add image urls by fetching again with small loop - for 1000 items it's fine
             # If you want faster, just build thumb url: f"/media/items/{company.id}/{branch.id}/{inv_id}_thumb.webp"

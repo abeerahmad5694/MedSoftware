@@ -57,9 +57,15 @@ DEFAULT_CONFIG_DATA = {
                 {"field_name": "processor", "label": "Processor / Variant", "is_required": False, "is_visible_in_purchase": True, "sort_order": 4},
                 {"field_name": "ram", "label": "RAM", "is_required": False, "is_visible_in_purchase": True, "sort_order": 5},
                 {"field_name": "storage", "label": "Storage / CC", "is_required": False, "is_visible_in_purchase": True, "sort_order": 6},
-                {"field_name": "condition", "label": "Condition", "is_required": True, "is_visible_in_purchase": True, "sort_order": 7},
-                {"field_name": "model_year", "label": "Model Year", "is_required": False, "is_visible_in_purchase": False, "sort_order": 8},
-                {"field_name": "warranty_end", "label": "Warranty End", "is_required": False, "is_visible_in_purchase": True, "sort_order": 9},
+                
+                {"field_name": "model_no", "label": "Model no", "is_required": False, "is_visible_in_purchase": True, "sort_order": 7},
+                {"field_name": "spax_detail", "label": " Spax Detaill", "is_required": False, "is_visible_in_purchase": True, "sort_order": 8},
+                
+                {"field_name": "condition", "label": "Condition", "is_required": True, "is_visible_in_purchase": True, "sort_order": 9},
+                {"field_name": "model_year", "label": "Model Year", "is_required": False, "is_visible_in_purchase": False, "sort_order": 10},
+                {"field_name": "warranty_end", "label": "Warranty End", "is_required": False, "is_visible_in_purchase": True, "sort_order": 11},
+                
+                {"field_name": "base_price", "label": "Price", "is_required": False, "is_visible_in_purchase": True, "sort_order": 12},
             ]
         },
         

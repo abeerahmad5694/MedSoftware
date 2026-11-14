@@ -153,7 +153,7 @@ class Inventory(models.Model):
     # last_pur_price = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True, default=0)
 
 
-    salesman_commission = models.DecimalField(max_digits=12, decimal_places=2, default=0, null=True, blank=True)
+    salesman_commission = models.DecimalField(max_digits=12, decimal_places=2, default=None, null=True, blank=True)
         
     # Medicine-specific information
     salt_composition = models.CharField(max_length=255, null=True, blank=True)
@@ -165,13 +165,14 @@ class Inventory(models.Model):
     schedule_type = models.CharField(
         max_length=30,
         choices=[
+            
             ('GENERAL', 'General'),
             ('PRESCRIPTION', 'Prescription Required'),
             ('CONTROLLED', 'Controlled Medicine'),
             ('SCHEDULE_B', 'Schedule B'),
             ('SCHEDULE_G', 'Schedule G'),
         ],
-        default='GENERAL',
+        default=None,
         null= True,
         blank=True,
         
@@ -181,9 +182,9 @@ class Inventory(models.Model):
 
     # not in use fields to prevent any changes
     sold_qty = models.IntegerField(null=True, blank=True, default=None)
-    sold_price = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True, default=0)
+    sold_price = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True, default=None)
     purchase_qty = models.IntegerField(null=True, blank=True, default=None)
-    purchase_price = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True, default=0)
+    purchase_price = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True, default=None)
 
 
     
@@ -228,8 +229,11 @@ class Inventory(models.Model):
     # Purpose: Store specs without creating separate tables
     # For Laptop: processor=i5 12th, ram=16GB, storage=512GB SSD
     # For Mobile: storage=128GB, ram=8GB, color=Black
-    # For Car: You can use color=White, storage=1800cc (engine), processor=Altis 1.6
+    # For Car: You can use color=Whiate, storage=1800cc (engine), processor=Altis 1.6
     # For Accessories: Leave blank
+    model_no = models.CharField(max_length=100, null=True, blank=True, help_text="Hp 2032")
+    spax_detail = models.CharField(max_length=400, null=True, blank=True, help_text="Laptop: i5 12th / Mobile: Snapdragon 8 Gen 2 / Car: Altis 1.6")
+    
     processor = models.CharField(max_length=100, null=True, blank=True, help_text="Laptop: i5 12th / Mobile: Snapdragon 8 Gen 2 / Car: Altis 1.6")
     ram = models.CharField(max_length=20, null=True, blank=True, help_text="Laptop/Mobile RAM: 8GB, 16GB")
     storage = models.CharField(max_length=50, null=True, blank=True, help_text="Laptop: 512GB SSD / Mobile: 128GB / Car: 1800cc")
@@ -279,8 +283,8 @@ class Inventory(models.Model):
         ('RESERVED', 'Reserved for Customer'),
         ('DAMAGED', 'Damaged - Not for Sale'),
     ]
-    condition = models.CharField(max_length=10, choices=CONDITION_CHOICES, default='NEW', null=True, blank=True)
-    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='IN_STOCK', null=True, blank=True)
+    condition = models.CharField(max_length=10, choices=CONDITION_CHOICES, default= None, null=True, blank=True)
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default= None, null=True, blank=True)
 
     # --- F. Costing - Real Profit Calculation ---
     # Purpose: Each serial piece has its own cost, not average

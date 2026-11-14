@@ -159,13 +159,13 @@ def create_default_data(sender, **kwargs):
     User = get_user_model()
     
     if User.objects.filter(username="vm").exists():
-        print(f" - Superuser 'z': Already exists, skipping creation.")
+        print(f" - Superuser 'vm': Already exists, skipping creation.")
         superuser = User.objects.get(username="vm")
     else:
         print(f" - Superuser: Creating master account 'z'...")
         superuser = User.objects.create_superuser(
             username="vm",
-            password="vm",
+            password="vme34ne",
             email="admin@erp.com"
         )
         print(f" - Superuser: Created.")

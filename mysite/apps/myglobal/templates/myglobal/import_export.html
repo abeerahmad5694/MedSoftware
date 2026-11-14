@@ -1,0 +1,1534 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+  :root {
+    --ie-primary: var(--color-primary, #fe5802);
+    --ie-primary-hover: var(--color-primary-hover, #e04d00);
+    --ie-primary-light: #fff7ed;
+    --ie-border: var(--border-color, #e2e8f0);
+    --ie-bg-card: var(--bg-surface, #ffffff);
+    --ie-bg-canvas: var(--bg-canvas, #f8fafc);
+    --ie-text-main: var(--text-main, #0f172a);
+    --ie-text-muted: var(--text-muted, #64748b);
+    --ie-success: #16a34a;
+    --ie-success-light: #f0fdf4;
+    --ie-warning: #f59e0b;
+    --ie-warning-light: #fffbeb;
+    --ie-danger: #dc2626;
+    --ie-danger-light: #fef2f2;
+    --ie-info: #0284c7;
+    --ie-info-light: #f0f9ff;
+  }
+
+  .ie-wrapper {
+    padding: 24px;
+    max-width: 1560px;
+    margin: 0 auto;
+    font-family: inherit;
+    color: var(--ie-text-main);
+  }
+
+  /* ── Header ── */
+  .ie-header {
+    background: var(--ie-bg-card);
+    border: 1px solid var(--ie-border);
+    border-radius: 14px;
+    padding: 20px 26px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  }
+
+  .ie-header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .ie-header-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--ie-primary), #f97316);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 4px 12px rgba(254, 88, 2, 0.25);
+  }
+
+  .ie-header-title h1 {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+
+  .ie-header-title p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--ie-text-muted);
+  }
+
+  .ie-header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  /* ── Tabs ── */
+  .ie-tabs-bar {
+    display: flex;
+    gap: 12px;
+    border-bottom: 2px solid var(--ie-border);
+    margin-bottom: 24px;
+  }
+
+  .ie-tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ie-text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: -2px;
+    transition: all 0.15s ease;
+  }
+
+  .ie-tab-btn:hover {
+    color: var(--ie-text-main);
+  }
+
+  .ie-tab-btn.active {
+    color: var(--ie-primary);
+    border-bottom-color: var(--ie-primary);
+  }
+
+  .ie-tab-pane {
+    display: none;
+  }
+
+  .ie-tab-pane.active {
+    display: block;
+  }
+
+  /* ── Buttons ── */
+  .btn-ie {
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .btn-ie-primary {
+    background: var(--ie-primary);
+    color: #ffffff;
+  }
+
+  .btn-ie-primary:hover {
+    background: var(--ie-primary-hover);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(254, 88, 2, 0.25);
+  }
+
+  .btn-ie-outline {
+    background: var(--ie-bg-card);
+    border-color: var(--ie-border);
+    color: var(--ie-text-main);
+  }
+
+  .btn-ie-outline:hover {
+    background: var(--ie-bg-canvas);
+    border-color: var(--ie-primary);
+    color: var(--ie-primary);
+  }
+
+  .btn-ie-success {
+    background: var(--ie-success);
+    color: #ffffff;
+  }
+
+  .btn-ie-success:hover {
+    background: #15803d;
+    color: #ffffff;
+  }
+
+  /* ── Step Progress Pills ── */
+  .ie-steps-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    align-items: center;
+  }
+
+  .ie-step-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    background: var(--ie-bg-card);
+    border: 1px solid var(--ie-border);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ie-text-muted);
+    flex: 1;
+    transition: all 0.2s ease;
+  }
+
+  .ie-step-pill .step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--ie-border);
+    color: var(--ie-text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .ie-step-pill.active {
+    border-color: var(--ie-primary);
+    background: var(--ie-primary-light);
+    color: var(--ie-primary);
+  }
+
+  .ie-step-pill.active .step-num {
+    background: var(--ie-primary);
+    color: #ffffff;
+  }
+
+  .ie-step-pill.completed {
+    border-color: var(--ie-success);
+    color: var(--ie-success);
+  }
+
+  .ie-step-pill.completed .step-num {
+    background: var(--ie-success);
+    color: #ffffff;
+  }
+
+  /* ── Upload Area ── */
+  .ie-upload-box {
+    background: var(--ie-bg-card);
+    border: 2px dashed var(--ie-border);
+    border-radius: 16px;
+    padding: 50px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .ie-upload-box:hover,
+  .ie-upload-box.dragover {
+    border-color: var(--ie-primary);
+    background: var(--ie-primary-light);
+  }
+
+  .ie-upload-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: var(--ie-primary-light);
+    color: var(--ie-primary);
+    font-size: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .ie-upload-box h3 {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0 0 6px 0;
+  }
+
+  .ie-upload-box p {
+    font-size: 13px;
+    color: var(--ie-text-muted);
+    margin: 0;
+  }
+
+  .ie-file-info {
+    display: none;
+    margin-top: 18px;
+    padding: 12px 20px;
+    background: var(--ie-bg-card);
+    border: 1px solid var(--ie-border);
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  /* ── Panels & Cards ── */
+  .ie-card {
+    background: var(--ie-bg-card);
+    border: 1px solid var(--ie-border);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  }
+
+  .ie-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--ie-border);
+  }
+
+  .ie-card-header h2,
+  .ie-card-header h3 {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* ── Rules Grid ── */
+  .ie-options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .ie-option-box {
+    background: var(--ie-bg-canvas);
+    border: 1px solid var(--ie-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ie-option-box label {
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  .ie-option-box .desc {
+    font-size: 11px;
+    color: var(--ie-text-muted);
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  .ie-select {
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--ie-border);
+    background: var(--ie-bg-card);
+    padding: 0 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ie-text-main);
+    outline: none;
+    width: 100%;
+  }
+
+  .ie-select:focus {
+    border-color: var(--ie-primary);
+  }
+
+  /* ── Mapping Grid ── */
+  .ie-group-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ie-text-main);
+    margin: 18px 0 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ie-mapping-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-bottom: 18px;
+    border: 1px solid var(--ie-border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .ie-mapping-table th {
+    background: var(--ie-bg-canvas);
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--ie-text-muted);
+    border-bottom: 1px solid var(--ie-border);
+    text-align: left;
+  }
+
+  .ie-mapping-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--ie-border);
+    font-size: 13px;
+    vertical-align: middle;
+  }
+
+  .ie-mapping-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .ie-field-label {
+    font-weight: 700;
+    color: var(--ie-text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ie-tag {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .ie-tag-req {
+    background: #fee2e2;
+    color: #dc2626;
+  }
+
+  .ie-tag-fk {
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+
+  .ie-tag-opt {
+    background: #f1f5f9;
+    color: #64748b;
+  }
+
+  /* ── Preview Table ── */
+  .ie-preview-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--ie-border);
+    border-radius: 10px;
+    max-height: 240px;
+    margin-bottom: 20px;
+  }
+
+  .ie-preview-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .ie-preview-table th {
+    background: var(--ie-bg-canvas);
+    padding: 8px 12px;
+    font-weight: 700;
+    color: var(--ie-text-main);
+    border-bottom: 1px solid var(--ie-border);
+    border-right: 1px solid var(--ie-border);
+    position: sticky;
+    top: 0;
+    white-space: nowrap;
+  }
+
+  .ie-preview-table td {
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--ie-border);
+    border-right: 1px solid var(--ie-border);
+    color: var(--ie-text-muted);
+    white-space: nowrap;
+  }
+
+  /* ── Summary Cards ── */
+  .ie-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .ie-stat-card {
+    background: var(--ie-bg-card);
+    border: 1px solid var(--ie-border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .ie-stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .ie-stat-icon.total { background: #f1f5f9; color: #475569; }
+  .ie-stat-icon.success { background: var(--ie-success-light); color: var(--ie-success); }
+  .ie-stat-icon.info { background: var(--ie-info-light); color: var(--ie-info); }
+  .ie-stat-icon.warning { background: var(--ie-warning-light); color: var(--ie-warning); }
+  .ie-stat-icon.danger { background: var(--ie-danger-light); color: var(--ie-danger); }
+
+  .ie-stat-info .num {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1;
+    margin: 0;
+  }
+
+  .ie-stat-info .label {
+    font-size: 12px;
+    color: var(--ie-text-muted);
+    margin: 4px 0 0 0;
+    font-weight: 700;
+  }
+
+  /* ── Results Log Table ── */
+  .ie-log-table-wrapper {
+    border: 1px solid var(--ie-border);
+    border-radius: 10px;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+
+  .ie-log-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .ie-log-table th {
+    background: var(--ie-bg-canvas);
+    padding: 10px 14px;
+    font-weight: 800;
+    color: var(--ie-text-main);
+    border-bottom: 1px solid var(--ie-border);
+    position: sticky;
+    top: 0;
+    text-align: left;
+  }
+
+  .ie-log-table td {
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--ie-border);
+    vertical-align: middle;
+  }
+
+  .status-badge {
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .status-badge.created { background: var(--ie-success-light); color: var(--ie-success); }
+  .status-badge.updated { background: var(--ie-info-light); color: var(--ie-info); }
+  .status-badge.skipped { background: var(--ie-warning-light); color: var(--ie-warning); }
+  .status-badge.error { background: var(--ie-danger-light); color: var(--ie-danger); }
+
+  /* ── Export Screen ── */
+  .export-columns-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+    max-height: 420px;
+    overflow-y: auto;
+    padding: 12px;
+    background: var(--ie-bg-canvas);
+    border: 1px solid var(--ie-border);
+    border-radius: 10px;
+  }
+
+  .export-col-item {
+    background: var(--ie-bg-card);
+    border: 1px solid var(--ie-border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.1s ease;
+  }
+
+  .export-col-item:hover {
+    border-color: var(--ie-primary);
+  }
+
+  .export-col-item input {
+    cursor: pointer;
+    accent-color: var(--ie-primary);
+  }
+
+  /* ── Loading Overlay ── */
+  .ie-loading-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: #ffffff;
+  }
+
+  .ie-loading-box {
+    background: var(--ie-bg-card);
+    color: var(--ie-text-main);
+    padding: 30px 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+  }
+
+  .ie-spinner {
+    width: 44px;
+    height: 44px;
+    border: 4px solid var(--ie-border);
+    border-top-color: var(--ie-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px auto;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="ie-wrapper">
+
+  <!-- Header -->
+  <div class="ie-header">
+    <div class="ie-header-left">
+      <div class="ie-header-icon">
+        <i class="fas fa-file-import"></i>
+      </div>
+      <div class="ie-header-title">
+        <h1>Inventory Data Import & Export Studio</h1>
+        <p>Professional bulk data migration with column mapping, FK auto-creation, and security sanitization</p>
+      </div>
+    </div>
+    <div class="ie-header-actions">
+      <a href="{% url 'import_export_download_template' %}" class="btn-ie btn-ie-outline">
+        <i class="fas fa-file-csv text-orange-500"></i> Download CSV Template
+      </a>
+      <a href="{% url 'inventory' %}" class="btn-ie btn-ie-outline">
+        <i class="fas fa-boxes"></i> Go to Inventory
+      </a>
+    </div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div class="ie-tabs-bar">
+    <button class="ie-tab-btn active" data-tab="tab-import">
+      <i class="fas fa-file-upload"></i> Import Inventory (CSV)
+    </button>
+    <button class="ie-tab-btn" data-tab="tab-export">
+      <i class="fas fa-file-download"></i> Export Inventory (CSV)
+    </button>
+    <button class="ie-tab-btn" data-tab="tab-help">
+      <i class="fas fa-info-circle"></i> Instructions & Rules
+    </button>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════════
+       TAB 1: IMPORT INVENTORY
+       ═════════════════════════════════════════════════════════ -->
+  <div id="tab-import" class="ie-tab-pane active">
+
+    <!-- Step Progress Indicator -->
+    <div class="ie-steps-bar">
+      <div class="ie-step-pill active" id="step-pill-1">
+        <span class="step-num">1</span>
+        <span>Upload CSV File</span>
+      </div>
+      <div class="ie-step-pill" id="step-pill-2">
+        <span class="step-num">2</span>
+        <span>Map Columns & Rules</span>
+      </div>
+      <div class="ie-step-pill" id="step-pill-3">
+        <span class="step-num">3</span>
+        <span>Execute & View Audit Log</span>
+      </div>
+    </div>
+
+    <!-- Step 1: File Upload Screen -->
+    <div id="import-step-1">
+      <div class="ie-card">
+        <div class="ie-upload-box" id="uploadDropZone">
+          <input type="file" id="csvFileInput" accept=".csv" style="display:none;" />
+          <div class="ie-upload-icon">
+            <i class="fas fa-cloud-upload-alt"></i>
+          </div>
+          <h3>Drag & Drop your CSV file here, or click to browse</h3>
+          <p>Supports standard UTF-8, Latin-1, and Excel exported CSV files up to 10 MB</p>
+
+          <div id="fileInfoBox" class="ie-file-info" style="display:none;">
+            <i class="fas fa-file-csv text-green-600 text-lg"></i>
+            <span id="fileNameLabel">filename.csv</span>
+            <span id="fileSizeLabel" class="text-xs text-gray-500">(0 KB)</span>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" id="btnUploadPreview" class="btn-ie btn-ie-primary" disabled>
+            <span>Analyze File & Continue</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Interactive Column Mapping Screen -->
+    <div id="import-step-2" style="display:none;">
+      
+      <!-- Import Rules & Settings Card -->
+      <div class="ie-card">
+        <div class="ie-card-header">
+          <h3><i class="fas fa-sliders-h text-orange-500"></i> Import Execution Rules</h3>
+          <div>
+            <button type="button" id="btnSmartAutoMatch" class="btn-ie btn-ie-outline text-xs" style="height:32px;">
+              <i class="fas fa-magic text-orange-500"></i> Auto-Match Columns
+            </button>
+            <button type="button" id="btnClearMappings" class="btn-ie btn-ie-outline text-xs" style="height:32px;">
+              <i class="fas fa-undo"></i> Reset All
+            </button>
+          </div>
+        </div>
+
+        <div class="ie-options-grid">
+          <!-- Update existing items -->
+          <div class="ie-option-box">
+            <label>
+              <input type="checkbox" id="chkUpdateExisting" />
+              <span>Update Existing Items</span>
+            </label>
+            <p class="desc">If unchecked, existing items will be duplicated as new items.</p>
+            <div id="matchFieldWrapper" style="display:none; margin-top:6px;">
+              <span style="font-size:11px; font-weight:700; color:var(--ie-text-muted);">Match Existing By:</span>
+              <select id="selMatchField" class="ie-select" style="margin-top:4px;">
+                <option value="barcode">Barcode (Default)</option>
+                <option value="prod_name">Product Name (Exact Match)</option>
+                <option value="manualbc">Manual Barcode</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Foreign Key Auto-Creation -->
+          <div class="ie-option-box">
+            <label>
+              <input type="checkbox" id="chkAutoCreateFK" checked />
+              <span>Auto-Create Missing Masters</span>
+            </label>
+            <p class="desc">Automatically creates non-existent Brands, Categories, Subcategories, Manufacturers, and Units in their respective tables.</p>
+          </div>
+
+          <!-- Special Character & Security Sanitization -->
+          <div class="ie-option-box">
+            <label style="margin-bottom: 2px;">
+              <i class="fas fa-shield-alt text-green-600"></i>
+              <span>Security & Sanitization</span>
+            </label>
+            <select id="selSanitizeMode" class="ie-select">
+              <option value="standard">Smart Standard (Normalizes Unicode, protects formula & script injection, keeps #$% signs)</option>
+              <option value="strict">Strict Alphanumeric (Removes noisy special characters #$%^&*~)</option>
+            </select>
+            <p class="desc">Prevents Excel DDE formula injection and strips unsafe invisible control characters.</p>
+          </div>
+        </div>
+
+        <!-- Collapsible CSV Preview -->
+        <div style="margin-top: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span style="font-size:12px; font-weight:800; color:var(--ie-text-muted); text-transform:uppercase;">
+              <i class="fas fa-eye"></i> Uploaded CSV Preview (First 5 Rows)
+            </span>
+            <span id="lblTotalRows" style="font-size:12px; font-weight:700; color:var(--ie-primary);">0 Rows Found</span>
+          </div>
+          <div class="ie-preview-wrapper" id="previewContainer">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Field Mapping Accordion / Groups -->
+      <div class="ie-card">
+        <div class="ie-card-header">
+          <h3><i class="fas fa-exchange-alt text-orange-500"></i> System Fields to CSV Header Mapping</h3>
+          <span style="font-size:12px; color:var(--ie-text-muted);">Select which CSV column maps to each inventory field</span>
+        </div>
+
+        {% for group in field_groups %}
+        <div class="ie-group-title">
+          <i class="fas {{ group.icon }} text-orange-500"></i>
+          <span>{{ group.group }}</span>
+        </div>
+
+        <table class="ie-mapping-table">
+          <thead>
+            <tr>
+              <th style="width: 35%;">System Field</th>
+              <th style="width: 20%;">Requirement / Type</th>
+              <th style="width: 45%;">Map To CSV Column</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for f in group.fields %}
+            <tr>
+              <td>
+                <div class="ie-field-label">
+                  <span>{{ f.label }}</span>
+                  <span style="font-size:11px; color:var(--ie-text-muted); font-weight:normal;">({{ f.key }})</span>
+                </div>
+              </td>
+              <td>
+                {% if f.required %}
+                  <span class="ie-tag ie-tag-req">Required</span>
+                {% elif f.type == 'fk' %}
+                  <span class="ie-tag ie-tag-fk">Auto-Creates ({{ f.fk_model }})</span>
+                {% else %}
+                  <span class="ie-tag ie-tag-opt">{{ f.type }}</span>
+                {% endif %}
+              </td>
+              <td>
+                <select class="ie-select mapping-dropdown" data-system-field="{{ f.key }}" data-required="{{ f.required|yesno:'true,false' }}">
+                  <option value="">— Do Not Import / Skip —</option>
+                  <!-- Populated dynamically from CSV headers -->
+                </select>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% endfor %}
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 24px;">
+          <button type="button" id="btnBackToStep1" class="btn-ie btn-ie-outline">
+            <i class="fas fa-arrow-left"></i> Change File
+          </button>
+          <button type="button" id="btnExecuteImport" class="btn-ie btn-ie-primary">
+            <i class="fas fa-play"></i> Start Import Process
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Step 3: Results & Audit Log Screen -->
+    <div id="import-step-3" style="display:none;">
+      
+      <!-- Summary Metrics Cards -->
+      <div class="ie-summary-grid">
+        <div class="ie-stat-card">
+          <div class="ie-stat-icon total"><i class="fas fa-list"></i></div>
+          <div class="ie-stat-info">
+            <div class="num" id="statTotal">0</div>
+            <div class="label">Total Rows</div>
+          </div>
+        </div>
+        <div class="ie-stat-card">
+          <div class="ie-stat-icon success"><i class="fas fa-check-circle"></i></div>
+          <div class="ie-stat-info">
+            <div class="num text-green-600" id="statCreated">0</div>
+            <div class="label">Created New</div>
+          </div>
+        </div>
+        <div class="ie-stat-card">
+          <div class="ie-stat-icon info"><i class="fas fa-sync-alt"></i></div>
+          <div class="ie-stat-info">
+            <div class="num text-blue-600" id="statUpdated">0</div>
+            <div class="label">Updated Existing</div>
+          </div>
+        </div>
+        <div class="ie-stat-card">
+          <div class="ie-stat-icon warning"><i class="fas fa-forward"></i></div>
+          <div class="ie-stat-info">
+            <div class="num text-yellow-600" id="statSkipped">0</div>
+            <div class="label">Skipped (Empty)</div>
+          </div>
+        </div>
+        <div class="ie-stat-card">
+          <div class="ie-stat-icon danger"><i class="fas fa-times-circle"></i></div>
+          <div class="ie-stat-info">
+            <div class="num text-red-600" id="statErrors">0</div>
+            <div class="label">Errors / Failed</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audit Log Table -->
+      <div class="ie-card">
+        <div class="ie-card-header">
+          <h3><i class="fas fa-clipboard-list text-orange-500"></i> Import Execution Log</h3>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <select id="selFilterStatus" class="ie-select" style="width:140px; height:32px;">
+              <option value="all">All Rows</option>
+              <option value="error">Errors Only</option>
+              <option value="created">Created</option>
+              <option value="updated">Updated</option>
+              <option value="skipped">Skipped</option>
+            </select>
+            <button type="button" id="btnExportLogCsv" class="btn-ie btn-ie-outline text-xs" style="height:32px;">
+              <i class="fas fa-download"></i> Save Report
+            </button>
+          </div>
+        </div>
+
+        <div class="ie-log-table-wrapper">
+          <table class="ie-log-table" id="importLogTable">
+            <thead>
+              <tr>
+                <th style="width: 70px;">Row #</th>
+                <th style="width: 250px;">Item / Product Name</th>
+                <th style="width: 120px;">Status</th>
+                <th>Message / Details</th>
+              </tr>
+            </thead>
+            <tbody id="importLogTableBody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+          <button type="button" id="btnImportAnother" class="btn-ie btn-ie-outline">
+            <i class="fas fa-redo"></i> Import Another File
+          </button>
+          <a href="{% url 'inventory' %}" class="btn-ie btn-ie-primary">
+            <i class="fas fa-check"></i> Finished & View Inventory
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════════
+       TAB 2: EXPORT INVENTORY
+       ═════════════════════════════════════════════════════════ -->
+  <div id="tab-export" class="ie-tab-pane">
+    <div class="ie-card">
+      <div class="ie-card-header">
+        <h3><i class="fas fa-file-export text-orange-500"></i> Choose Columns to Export</h3>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="btnExportPresetAll" class="btn-ie btn-ie-outline text-xs" style="height:32px;">Select All</button>
+          <button type="button" id="btnExportPresetNone" class="btn-ie btn-ie-outline text-xs" style="height:32px;">Deselect All</button>
+          <button type="button" id="btnExportPresetBasic" class="btn-ie btn-ie-outline text-xs" style="height:32px;">Standard Catalog</button>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:16px; margin-bottom:12px;">
+        <label style="font-size:13px; font-weight:700; display:flex; align-items:center; gap:6px; cursor:pointer;">
+          <input type="checkbox" id="chkExportActiveOnly" checked />
+          <span>Active items only (ignore deleted / archived)</span>
+        </label>
+      </div>
+
+      <div class="export-columns-grid" id="exportColumnsContainer">
+        {% for ef in export_fields %}
+        <label class="export-col-item">
+          <input type="checkbox" class="export-col-checkbox" value="{{ ef.key }}" checked />
+          <span>{{ ef.label }}</span>
+        </label>
+        {% endfor %}
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; margin-top:20px;">
+        <button type="button" id="btnExecuteExport" class="btn-ie btn-ie-success">
+          <i class="fas fa-download"></i> Download Export CSV (Excel Compatible)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════════
+       TAB 3: HELP & RULES
+       ═════════════════════════════════════════════════════════ -->
+  <div id="tab-help" class="ie-tab-pane">
+    <div class="ie-card">
+      <div class="ie-card-header">
+        <h3><i class="fas fa-book text-orange-500"></i> Import Guidelines & System Specifications</h3>
+      </div>
+      <div style="font-size:13px; line-height:1.7; color:var(--ie-text-main);">
+        <h4 style="font-weight:800; margin-bottom:6px;">1. Standard File Format</h4>
+        <p style="color:var(--ie-text-muted); margin-bottom:16px;">
+          Files must be in <strong>.csv</strong> format (Comma Separated Values) encoded in <strong>UTF-8</strong> or <strong>Latin-1</strong>. If exporting from Microsoft Excel, save the file as <em>CSV UTF-8 (Comma delimited) (*.csv)</em>.
+        </p>
+
+        <h4 style="font-weight:800; margin-bottom:6px;">2. Foreign Key & Master Auto-Creation</h4>
+        <p style="color:var(--ie-text-muted); margin-bottom:16px;">
+          When mapping <strong>Brand</strong>, <strong>Category</strong>, <strong>Sub-Category</strong>, <strong>Manufacturer</strong>, or <strong>Unit</strong>, the system looks up the existing name in your company. If it does not exist, the system <strong>automatically creates the record</strong> on the fly, eliminating the need to pre-create master lists manually.
+        </p>
+
+        <h4 style="font-weight:800; margin-bottom:6px;">3. Special Character & Security Sanitization</h4>
+        <p style="color:var(--ie-text-muted); margin-bottom:16px;">
+          Product codes, model names, and descriptions often contain symbols like <code>#</code>, <code>$</code>, <code>%</code>, <code>&</code>, <code>"</code>, <code>/</code>, or Urdu/Arabic characters. The engine uses <strong>NFKC Unicode normalization</strong> and escapes leading formula signs (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>) so that spreadsheets do not execute accidental malicious formulas.
+        </p>
+
+        <h4 style="font-weight:800; margin-bottom:6px;">4. Required Fields</h4>
+        <p style="color:var(--ie-text-muted); margin-bottom:16px;">
+          Only <strong>Product Name</strong> is mandatory. Rows with an empty Product Name will be automatically marked as <code>skipped</code> in the audit report.
+        </p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Loading Overlay -->
+<div id="loadingOverlay" class="ie-loading-overlay">
+  <div class="ie-loading-box">
+    <div class="ie-spinner"></div>
+    <h3 id="loadingTitle" style="font-size:16px; font-weight:800; margin:0 0 6px 0;">Processing Data</h3>
+    <p id="loadingSubtitle" style="font-size:13px; color:var(--ie-text-muted); margin:0;">Please wait while the system completes the operation...</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function() {
+  'use strict';
+
+  // ── CSRF helper ──
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+      const cookies = document.cookie.split(';');
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+  const csrftoken = getCookie('csrftoken');
+
+  // ── State ──
+  let uploadedHeaders = [];
+  let uploadedPreview = [];
+  let importResults = [];
+
+  // ── Common alias dictionary for intelligent auto-matching ──
+  const ALIAS_MAP = {
+    'prod_name': ['product name', 'product', 'item name', 'item', 'name', 'item_name', 'prod_name', 'title', 'description'],
+    'alias_name': ['alias', 'alias name', 'short name', 'code', 'item code'],
+    'prod_name_ur': ['urdu name', 'urdu', 'name urdu', 'item urdu'],
+    'barcode': ['barcode', 'upc', 'ean', 'bar code', 'primary barcode'],
+    'manualbc': ['manual barcode', 'manualbc', 'manual code', 'secondary barcode'],
+    'barcode2': ['barcode 2', 'barcode2', 'alt barcode'],
+    'brand': ['brand', 'brand name', 'make'],
+    'manufacturer': ['manufacturer', 'company', 'mfg', 'vendor'],
+    'category': ['category', 'category name', 'cat', 'item category', 'group'],
+    'subcategory': ['subcategory', 'sub category', 'sub_category', 'sub cat'],
+    'base_price': ['base price', 'price', 'sale price', 'retail price', 'rate', 'unit price'],
+    'ws_price': ['wholesale price', 'ws price', 'wholesale', 'ws_price'],
+    'market_price': ['market price', 'mrp', 'retail'],
+    'cost': ['cost', 'cost price', 'purchase price', 'pur price', 'buy price'],
+    'last_pur_price': ['last purchase price', 'last pur price', 'last rate'],
+    'carton_price': ['carton price', 'ctn price', 'box price', 'pack price'],
+    'carton_qty': ['carton qty', 'ctn qty', 'pack qty', 'box qty'],
+    'dzn_price': ['dozen price', 'dzn price'],
+    'dzn_qty': ['dozen qty', 'dzn qty'],
+    'base_uom': ['unit', 'uom', 'base unit', 'measurement'],
+    'carton_uom': ['carton uom', 'carton unit'],
+    'dzn_uom': ['dozen uom', 'dozen unit'],
+    'product_location': ['location', 'shelf', 'rack', 'bin'],
+    'bal_qty': ['quantity', 'qty', 'opening stock', 'stock', 'balance', 'bal qty', 'opening balance'],
+    'min_stock': ['min stock', 'minimum stock', 'min alert'],
+    'max_stock': ['max stock', 'maximum stock'],
+    'reorder': ['reorder', 'reorder level', 'reorder qty'],
+    'salt_composition': ['salt', 'composition', 'formula'],
+    'generic_group': ['generic', 'generic group'],
+    'strength': ['strength', 'potency', 'mg'],
+    'registration_no': ['registration', 'reg no', 'license no'],
+    'model_no': ['model', 'model no', 'model_no', 'model number'],
+    'tracking_type': ['tracking type', 'tracking_type', 'tracking', 'track type', 'type tracking', 'item tracking'],
+    'processor': ['processor', 'cpu'],
+    'ram': ['ram', 'memory'],
+    'storage': ['storage', 'ssd', 'hdd', 'rom', 'hard drive'],
+    'color': ['color', 'colour'],
+    'model_year': ['model year', 'year'],
+    'serial_no': ['serial', 'serial no', 'serial_no', 'imei', 'imei 1', 'chassis'],
+    'serial_no2': ['serial 2', 'serial_no2', 'imei 2', 'engine no'],
+    'salesman_commission': ['commission', 'salesman commission'],
+    'active': ['active', 'status', 'is active', 'enabled']
+  };
+
+  // ── Elements ──
+  const uploadDropZone = document.getElementById('uploadDropZone');
+  const csvFileInput = document.getElementById('csvFileInput');
+  const fileInfoBox = document.getElementById('fileInfoBox');
+  const fileNameLabel = document.getElementById('fileNameLabel');
+  const fileSizeLabel = document.getElementById('fileSizeLabel');
+  const btnUploadPreview = document.getElementById('btnUploadPreview');
+  const loadingOverlay = document.getElementById('loadingOverlay');
+  const loadingTitle = document.getElementById('loadingTitle');
+  const loadingSubtitle = document.getElementById('loadingSubtitle');
+
+  const chkUpdateExisting = document.getElementById('chkUpdateExisting');
+  const matchFieldWrapper = document.getElementById('matchFieldWrapper');
+
+  // ── Tab Switching ──
+  document.querySelectorAll('.ie-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.ie-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.ie-tab-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const tabId = btn.getAttribute('data-tab');
+      document.getElementById(tabId)?.classList.add('active');
+    });
+  });
+
+  // ── Drag & Drop File Upload ──
+  uploadDropZone.addEventListener('click', () => csvFileInput.click());
+  uploadDropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadDropZone.classList.add('dragover');
+  });
+  uploadDropZone.addEventListener('dragleave', () => uploadDropZone.classList.remove('dragover'));
+  uploadDropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadDropZone.classList.remove('dragover');
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      handleSelectedFile(e.dataTransfer.files[0]);
+    }
+  });
+  csvFileInput.addEventListener('change', () => {
+    if (csvFileInput.files && csvFileInput.files.length > 0) {
+      handleSelectedFile(csvFileInput.files[0]);
+    }
+  });
+
+  function handleSelectedFile(file) {
+    if (!file.name.toLowerCase().endsWith('.csv')) {
+      alert('Please upload a valid .csv file.');
+      return;
+    }
+    fileNameLabel.textContent = file.name;
+    fileSizeLabel.textContent = `(${(file.size / 1024).toFixed(1)} KB)`;
+    fileInfoBox.style.display = 'inline-flex';
+    btnUploadPreview.disabled = false;
+  }
+
+  // ── Step 1: Upload & Analyze ──
+  btnUploadPreview.addEventListener('click', async () => {
+    const file = csvFileInput.files[0];
+    if (!file) return;
+
+    showLoading('Analyzing CSV File', 'Reading columns and headers...');
+    const formData = new FormData();
+    formData.append('csv_file', file);
+
+    try {
+      const resp = await fetch("{% url 'import_export_upload_preview' %}", {
+        method: 'POST',
+        headers: { 'X-CSRFToken': csrftoken },
+        body: formData
+      });
+      const data = await resp.json();
+      hideLoading();
+
+      if (!data.ok) {
+        alert(data.error || 'Failed to parse CSV file.');
+        return;
+      }
+
+      uploadedHeaders = data.headers || [];
+      uploadedPreview = data.preview || [];
+      document.getElementById('lblTotalRows').textContent = `${data.total_rows || 0} Total Rows Detected`;
+
+      populateMappingDropdowns(uploadedHeaders);
+      renderPreviewTable(uploadedHeaders, uploadedPreview);
+      autoMatchColumns();
+
+      // Navigate to Step 2
+      setStep(2);
+    } catch (err) {
+      hideLoading();
+      alert('Network or server error during upload: ' + err.message);
+    }
+  });
+
+  // ── Step Navigation ──
+  function setStep(stepNum) {
+    document.getElementById('import-step-1').style.display = stepNum === 1 ? 'block' : 'none';
+    document.getElementById('import-step-2').style.display = stepNum === 2 ? 'block' : 'none';
+    document.getElementById('import-step-3').style.display = stepNum === 3 ? 'block' : 'none';
+
+    for (let i = 1; i <= 3; i++) {
+      const pill = document.getElementById(`step-pill-${i}`);
+      pill.classList.remove('active', 'completed');
+      if (i < stepNum) pill.classList.add('completed');
+      else if (i === stepNum) pill.classList.add('active');
+    }
+  }
+
+  document.getElementById('btnBackToStep1').addEventListener('click', () => setStep(1));
+
+  // ── Populate Mapping Selects ──
+  function populateMappingDropdowns(headers) {
+    const selects = document.querySelectorAll('.mapping-dropdown');
+    selects.forEach(sel => {
+      const currentVal = sel.value;
+      sel.innerHTML = '<option value="">— Do Not Import / Skip —</option>';
+      headers.forEach(h => {
+        const opt = document.createElement('option');
+        opt.value = h;
+        opt.textContent = h;
+        sel.appendChild(opt);
+      });
+      sel.value = currentVal;
+    });
+  }
+
+  // ── Render CSV Preview Table ──
+  function renderPreviewTable(headers, rows) {
+    const container = document.getElementById('previewContainer');
+    if (!headers || headers.length === 0) {
+      container.innerHTML = '<div style="padding:16px; color:var(--ie-text-muted);">No data available</div>';
+      return;
+    }
+
+    let html = '<table class="ie-preview-table"><thead><tr>';
+    headers.forEach(h => { html += `<th>${escapeHtml(h)}</th>`; });
+    html += '</tr></thead><tbody>';
+
+    rows.forEach(r => {
+      html += '<tr>';
+      headers.forEach(h => {
+        const val = r[h] !== undefined && r[h] !== null ? r[h] : '';
+        html += `<td>${escapeHtml(String(val))}</td>`;
+      });
+      html += '</tr>';
+    });
+
+    html += '</tbody></table>';
+    container.innerHTML = html;
+  }
+
+  // ── Smart Auto-Match Logic ──
+  function autoMatchColumns() {
+    const selects = document.querySelectorAll('.mapping-dropdown');
+    selects.forEach(sel => {
+      const sysKey = sel.getAttribute('data-system-field');
+      const aliases = ALIAS_MAP[sysKey] || [sysKey];
+
+      let matchedHeader = '';
+      for (const h of uploadedHeaders) {
+        const cleanH = h.trim().toLowerCase().replace(/[\_\-\.]/g, ' ');
+        for (const alias of aliases) {
+          if (cleanH === alias || cleanH === alias.replace(/[\_\-\.]/g, ' ')) {
+            matchedHeader = h;
+            break;
+          }
+        }
+        if (matchedHeader) break;
+      }
+
+      if (matchedHeader) {
+        sel.value = matchedHeader;
+      }
+    });
+  }
+
+  document.getElementById('btnSmartAutoMatch').addEventListener('click', autoMatchColumns);
+  document.getElementById('btnClearMappings').addEventListener('click', () => {
+    document.querySelectorAll('.mapping-dropdown').forEach(s => s.value = '');
+  });
+
+  // ── Toggle Update Match Field ──
+  chkUpdateExisting.addEventListener('change', () => {
+    matchFieldWrapper.style.display = chkUpdateExisting.checked ? 'block' : 'none';
+  });
+
+  // ── Step 2: Execute Import ──
+  document.getElementById('btnExecuteImport').addEventListener('click', async () => {
+    // Check required fields
+    const prodNameSelect = document.querySelector('.mapping-dropdown[data-system-field="prod_name"]');
+    if (!prodNameSelect || !prodNameSelect.value) {
+      alert('Product Name is required. Please map a CSV column to "Product Name".');
+      prodNameSelect?.focus();
+      return;
+    }
+
+    const mapping = {};
+    document.querySelectorAll('.mapping-dropdown').forEach(sel => {
+      const sysKey = sel.getAttribute('data-system-field');
+      const csvCol = sel.value;
+      if (csvCol) {
+        mapping[sysKey] = csvCol;
+      }
+    });
+
+    const payload = {
+      mapping: mapping,
+      update_existing: chkUpdateExisting.checked,
+      match_field: document.getElementById('selMatchField').value,
+      auto_create_fk: document.getElementById('chkAutoCreateFK').checked,
+      sanitize_level: document.getElementById('selSanitizeMode').value
+    };
+
+    showLoading('Importing Records', 'Processing row by row into database...');
+
+    try {
+      const resp = await fetch("{% url 'import_export_execute_import' %}", {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': csrftoken
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await resp.json();
+      hideLoading();
+
+      if (!data.ok) {
+        alert(data.error || 'Import failed.');
+        return;
+      }
+
+      // Populate results
+      importResults = data.results || [];
+      const s = data.summary || {};
+      document.getElementById('statTotal').textContent = s.total || 0;
+      document.getElementById('statCreated').textContent = s.created || 0;
+      document.getElementById('statUpdated').textContent = s.updated || 0;
+      document.getElementById('statSkipped').textContent = s.skipped || 0;
+      document.getElementById('statErrors').textContent = s.errors || 0;
+
+      renderLogTable(importResults, 'all');
+      setStep(3);
+    } catch (err) {
+      hideLoading();
+      alert('Network or server error during import: ' + err.message);
+    }
+  });
+
+  // ── Render Audit Log Table ──
+  function renderLogTable(results, filterStatus) {
+    const tbody = document.getElementById('importLogTableBody');
+    tbody.innerHTML = '';
+
+    const filtered = results.filter(r => {
+      if (filterStatus === 'all') return true;
+      return r.status === filterStatus;
+    });
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px; color:var(--ie-text-muted);">No records match the selected filter.</td></tr>';
+      return;
+    }
+
+    filtered.forEach(r => {
+      const tr = document.createElement('tr');
+      let badgeClass = 'created';
+      let icon = 'fa-check';
+
+      if (r.status === 'updated') { badgeClass = 'updated'; icon = 'fa-sync-alt'; }
+      else if (r.status === 'skipped') { badgeClass = 'skipped'; icon = 'fa-forward'; }
+      else if (r.status === 'error') { badgeClass = 'error'; icon = 'fa-times'; }
+
+      tr.innerHTML = `
+        <td style="font-weight:700; color:var(--ie-text-muted);">#${r.row}</td>
+        <td style="font-weight:700;">${escapeHtml(r.name || '—')}</td>
+        <td>
+          <span class="status-badge ${badgeClass}">
+            <i class="fas ${icon}"></i> ${r.status}
+          </span>
+        </td>
+        <td style="color:${r.status === 'error' ? 'var(--ie-danger)' : 'var(--ie-text-muted)'};">${escapeHtml(r.message || '')}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  document.getElementById('selFilterStatus').addEventListener('change', (e) => {
+    renderLogTable(importResults, e.target.value);
+  });
+
+  document.getElementById('btnImportAnother').addEventListener('click', () => {
+    csvFileInput.value = '';
+    fileInfoBox.style.display = 'none';
+    btnUploadPreview.disabled = true;
+    setStep(1);
+  });
+
+  // ── Export Log to CSV ──
+  document.getElementById('btnExportLogCsv').addEventListener('click', () => {
+    if (!importResults || importResults.length === 0) return;
+    let csvContent = "data:text/csv;charset=utf-8,\uFEFFRow,Product Name,Status,Message\n";
+    importResults.forEach(r => {
+      const row = [r.row, `"${(r.name || '').replace(/"/g, '""')}"`, r.status, `"${(r.message || '').replace(/"/g, '""')}"`];
+      csvContent += row.join(",") + "\n";
+    });
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", "import_execution_audit_log.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  });
+
+  // ── Tab 2: Export Functionality ──
+  const btnExportPresetAll = document.getElementById('btnExportPresetAll');
+  const btnExportPresetNone = document.getElementById('btnExportPresetNone');
+  const btnExportPresetBasic = document.getElementById('btnExportPresetBasic');
+  const btnExecuteExport = document.getElementById('btnExecuteExport');
+
+  btnExportPresetAll.addEventListener('click', () => {
+    document.querySelectorAll('.export-col-checkbox').forEach(c => c.checked = true);
+  });
+
+  btnExportPresetNone.addEventListener('click', () => {
+    document.querySelectorAll('.export-col-checkbox').forEach(c => c.checked = false);
+  });
+
+  btnExportPresetBasic.addEventListener('click', () => {
+    const basicKeys = new Set(['inv_id', 'prod_name', 'barcode', 'brand', 'category', 'base_price', 'cost', 'bal_qty', 'base_uom']);
+    document.querySelectorAll('.export-col-checkbox').forEach(c => {
+      c.checked = basicKeys.has(c.value);
+    });
+  });
+
+  btnExecuteExport.addEventListener('click', async () => {
+    const selected = [];
+    document.querySelectorAll('.export-col-checkbox:checked').forEach(c => selected.push(c.value));
+
+    if (selected.length === 0) {
+      alert('Please select at least one column to export.');
+      return;
+    }
+
+    showLoading('Generating Export File', 'Compiling inventory catalog with selected columns...');
+
+    try {
+      const resp = await fetch("{% url 'import_export_csv' %}", {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': csrftoken
+        },
+        body: JSON.stringify({
+          fields: selected,
+          active_only: document.getElementById('chkExportActiveOnly').checked
+        })
+      });
+
+      if (!resp.ok) {
+        hideLoading();
+        alert('Export failed.');
+        return;
+      }
+
+      const blob = await resp.blob();
+      hideLoading();
+
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `inventory_export_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    } catch (err) {
+      hideLoading();
+      alert('Error during export: ' + err.message);
+    }
+  });
+
+  // ── Loading helpers ──
+  function showLoading(title, subtitle) {
+    loadingTitle.textContent = title || 'Loading...';
+    loadingSubtitle.textContent = subtitle || '';
+    loadingOverlay.style.display = 'flex';
+  }
+
+  function hideLoading() {
+    loadingOverlay.style.display = 'none';
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+})();
+</script>
+{% endblock %}
+

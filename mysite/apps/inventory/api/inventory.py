@@ -133,6 +133,9 @@ def delete_inventory(request, inv_id):
         old_inv_obj = Inventory.objects.get(company=company, branch=branch, inv_id=inv_id)
         if old_inv_obj:
             old_inv_obj.is_deleted = True
+            old_inv_obj.serial_no = f"{old_inv_obj.serial_no}-deleted"
+            old_inv_obj.serial_no2 = f"{old_inv_obj.serial_no2}-deleted"
+            
             old_inv_obj.save()
             return JsonResponse({'success': True, 'message': f'Deleted successfully! Inventory ID : {inv_id}'})
         # if old_inv_obj:

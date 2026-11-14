@@ -44,8 +44,8 @@ GlobalSearchModal.init([
                 rules: [
                     { field: 'serial_no',  lookup: 'exact',     rank: 110, stop_if_found: true },
                     { field: 'serial_no',  lookup: 'token_and', rank: 85 },
-                    { field: 'manualbc',   lookup: 'exact',     rank: 100, stop_if_found: true },
-                    { field: 'barcode2',   lookup: 'exact',     rank: 90,  stop_if_found: true },
+                    { field: 'brand_name',   lookup: 'exact',     rank: 100, stop_if_found: true },
+                    { field: 'category_name',   lookup: 'exact',     rank: 90,  stop_if_found: true },
                     { field: 'alias_name', lookup: 'exact',     rank: 80,  stop_if_found: true },
                     { field: 'barcode',    lookup: 'exact',     rank: 70,  stop_if_found: true },
                     { field: 'prod_name',  lookup: 'token_and', rank: 50 },
@@ -59,15 +59,18 @@ GlobalSearchModal.init([
         // Columns shown in results table
         displayColumns: [
             { key: 'inv_id',     header: 'ID',           width: '70px' },
-            { key: 'prod_name',  header: 'Product Name'                },
+            { key: 'prod_name',  header: 'Product Name'  ,  width: '240px'             },
             { key: 'serial_no',  header: 'Serial No',    width: '140px' },
-            { key: 'ram',        header: 'RAM',    width: '140px' },
-            { key: 'storage',    header: 'Storage',    width: '140px' },
+            { key: 'spax_detail',        header: 'Spax Detials',    width: '250px' },
+            { key: 'brand_name', header: 'Brand Name', width: '140px' },
+            { key: 'category_name', header: 'Category', width: '250px' },
+            // { key: 'storage',    header: 'Storage',    width: '140px' },
             { key: 'base_price', header: 'Price',        width: '100px' },
             // { key: 'barcode',    header: 'Barcode',      width: '140px' },
         ],
 
         // Exclude items matching these from local results
+        // excludeFilters: { active: false },
         excludeFilters: { active: false, tracking_type: "SERIAL" },
 
         pageSize: 14,

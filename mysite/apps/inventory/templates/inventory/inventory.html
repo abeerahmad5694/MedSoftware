@@ -64,7 +64,9 @@
     .form-input-h {
         flex: 1;
         min-width: 0;
-        font-size: 0.8rem;
+        font-size: 1rem;
+        {% comment %} background-color:black;
+        color:white; {% endcomment %}
 
     }
 
@@ -77,6 +79,7 @@
         flex: 1;
         border-left: 1px solid var(--border-color);
         background: var(--bg-surface);
+        min-width: 30%;
     }
 
     .unit-card {
@@ -715,6 +718,91 @@
 }   
 
 
+.erp-input-field {
+    width: 100%;
+    background-color: #ffffff !important;
+    border: 1px solid #d6dce5 !important;
+    border-radius: 6px !important;
+
+    padding: 0 12px !important;
+    height: 34px !important;
+
+    font-family: inherit;
+    font-size: 0.8125rem !important;
+    font-weight: 800 !important;
+    color: #000000ff !important;
+
+    outline: none !important;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+
+    transition: all 0.2s ease-in-out;
+    box-sizing: border-box;
+}
+
+/* Placeholder */
+.erp-input-field::placeholder {
+    color: #c3c4caff !important;
+    font-size: 0.8rem;
+    opacity: 1;
+}
+
+/* Hover */
+.erp-input-field:hover {
+    border-color: #aab6c5 !important;
+}
+
+/* Focus */
+.erp-input-field:focus {
+    border-color: #3978d6 !important;
+    box-shadow: 0 0 0 3px rgba(57, 120, 214, 0.12) !important;
+    background-color: #ffffff !important;
+}
+
+/* Disabled */
+.erp-input-field:disabled {
+    background-color: #f4f6f9 !important;
+    color: #929cab !important;
+    border-color: #e1e5eb !important;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+/* Readonly */
+.erp-input-field:read-only {
+    background-color: #f8fafc !important;
+    color: #64748b !important;
+    cursor: default;
+}
+
+/* Invalid */
+.erp-input-field.is-invalid {
+    border-color: #dc5252 !important;
+    box-shadow: 0 0 0 2px rgba(220, 82, 82, 0.08);
+}
+
+.erp-input-field.is-invalid:focus {
+    border-color: #dc5252 !important;
+    box-shadow: 0 0 0 3px rgba(220, 82, 82, 0.12) !important;
+}
+
+
+
+.spax-detail-textarea {
+    width: 100% !important;
+    min-height: 100px !important;
+    height: 100px !important;
+    padding: 8px 10px !important;
+    font-size: 16px !important;
+    font-weight: 8000 !important;
+    line-height: 1.5 !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 6px !important;
+    background: white !important;
+        color: #000000ff !important;
+    resize: vertical !important;
+    box-sizing: border-box !important;
+}
+
 </style>
 {% endblock %}
 
@@ -758,13 +846,13 @@
                 <span class="h- px-3 flex items-center text- font-bold bg-slate-100 border border-slate-200 rounded-md text-slate-500">ENGLISH</span>
             </div>
         </div>
-        <div class="urdu-row">
+        <div class="urdu-row hidden">
             <div>
                 <label class="identity-label">Urdu Name (اردو نام)</label>
                 {{ form.prod_name_ur }}
             </div>
             <div>
-                <label class="identity-label">Status</label>
+                <label class="identity-label">Active</label>
                 <label class="toggle-active cursor-pointer" id="activeToggleLabel">
                     <div class="switch on" id="activeSwitch"></div>
                     <span class="text- font-bold" id="activeText">Yes</span>
@@ -796,7 +884,76 @@
 
 
 
+
+
+
+
+
+
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  <!-- Classification -->
+                <div class="surface p-4 rounded-lg border border-[var(--border-color)]">
+                    <div class="section-title text-emerald-700">Classification</div>
+                    <div class="space-y-1">
+                        <div class="form-group-h">
+                            <label class="form-label-h">Brand</label>
+                            <div class="form-input-h flex gap-1">
+                                {{ form.brand }}
+                                <button type="button" id="addBrandBtn"
+                                    class="w-7 h-7 flex-shrink-0 flex items-center justify-center bg-gray-100 rounded border border-gray-200 text-gray-500 hover:bg-black hover:text-white transition">
+                                    <i class="fas fa-plus text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group-h hidden">
+                            <label class="form-label-h">Company</label>
+                            <div class="form-input-h flex gap-1">
+                                {{ form.manufacturer }}
+                                <button type="button" id="addCompanyBtn"
+                                    class="w-7 h-7 flex-shrink-0 flex items-center justify-center bg-gray-100 rounded border border-gray-200 text-gray-500 hover:bg-black hover:text-white transition">
+                                    <i class="fas fa-plus text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group-h">
+                            <label class="form-label-h">Category</label>
+                            <div class="form-input-h flex gap-1">
+                                {{ form.category }}
+                                <button type="button" id="addCategoryBtn"
+                                    class="w-7 h-7 flex-shrink-0 flex items-center justify-center bg-gray-100 rounded border border-gray-200 text-gray-500 hover:bg-black hover:text-white transition">
+                                    <i class="fas fa-plus text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group-h">
+                            <label class="form-label-h">Sub-Cat</label>
+                            <div class="form-input-h flex gap-1">
+                                {{ form.subcategory }}
+                                <button type="button" id="addSubCategoryBtn"
+                                    class="w-7 h-7 flex-shrink-0 flex items-center justify-center bg-gray-100 rounded border border-gray-200 text-gray-500 hover:bg-black hover:text-white transition">
+                                    <i class="fas fa-plus text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group-h hidden">
+
+                            <label class="form-label-h">Min Stock</label>
+                            <div class="form-input-h" style="max-width: 80px;">{{ form.min_stock }}</div>
+                            <label class="form-label-h">Max Stock</label>
+                            <div class="form-input-h" style="max-width: 80px;">{{ form.max_stock }}</div>
+                        </div>
+
+                        <div class="form-group-h hidden">
+                            <div class="hidden">
+                            <label class="form-label-h">Re-Order</label>
+                            <div class="form-input-h" style="max-width: 80px;">{{ form.reorder }}</div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+
+
                 <!-- General Information -->
                 <div class="surface p-4 rounded-lg border border-[var(--border-color)]">
                     <div class="section-title text-blue-700">General Information</div>
@@ -804,13 +961,13 @@
 
 
                         <div class="form-group-h hidden" id = 'variation-type-group'>
-                            <label class="form-label-h ">Variation or Serial Tracking</label>
+                            <label class="form-label-h ">Serial Tracking</label>
                             <div class="form-input-h">{{ form.tracking_type }}</div>
                         </div>
 
 
 
-                        <div class="form-group-h">
+                        <div class="form-group-h hidden">
                             <label class="form-label-h">Short Name</label>
                             <div class="form-input-h">{{ form.alias_name }}</div>
                         </div>
@@ -842,7 +999,7 @@
                                 </button>
                             </div>
                         </div>
-                        <div class="form-group-h">
+                        <div class="form-group-h hidden">
                             <label class="form-label-h">Salesman Commission</label>
                             <div class="form-input-h" style="max-width: 80px;">{{ form.salesman_commission }}</div>
                         </div>
@@ -870,70 +1027,9 @@
                     </div>
                 </div>
 
-                <!-- Classification -->
-                <div class="surface p-4 rounded-lg border border-[var(--border-color)]">
-                    <div class="section-title text-emerald-700">Classification</div>
-                    <div class="space-y-1">
-                        <div class="form-group-h">
-                            <label class="form-label-h">Brand</label>
-                            <div class="form-input-h flex gap-1">
-                                {{ form.brand }}
-                                <button type="button" id="addBrandBtn"
-                                    class="w-7 h-7 flex-shrink-0 flex items-center justify-center bg-gray-100 rounded border border-gray-200 text-gray-500 hover:bg-black hover:text-white transition">
-                                    <i class="fas fa-plus text-[10px]"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="form-group-h">
-                            <label class="form-label-h">Company</label>
-                            <div class="form-input-h flex gap-1">
-                                {{ form.manufacturer }}
-                                <button type="button" id="addCompanyBtn"
-                                    class="w-7 h-7 flex-shrink-0 flex items-center justify-center bg-gray-100 rounded border border-gray-200 text-gray-500 hover:bg-black hover:text-white transition">
-                                    <i class="fas fa-plus text-[10px]"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="form-group-h">
-                            <label class="form-label-h">Category</label>
-                            <div class="form-input-h flex gap-1">
-                                {{ form.category }}
-                                <button type="button" id="addCategoryBtn"
-                                    class="w-7 h-7 flex-shrink-0 flex items-center justify-center bg-gray-100 rounded border border-gray-200 text-gray-500 hover:bg-black hover:text-white transition">
-                                    <i class="fas fa-plus text-[10px]"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="form-group-h">
-                            <label class="form-label-h">Sub-Cat</label>
-                            <div class="form-input-h flex gap-1">
-                                {{ form.subcategory }}
-                                <button type="button" id="addSubCategoryBtn"
-                                    class="w-7 h-7 flex-shrink-0 flex items-center justify-center bg-gray-100 rounded border border-gray-200 text-gray-500 hover:bg-black hover:text-white transition">
-                                    <i class="fas fa-plus text-[10px]"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="form-group-h">
-
-                            <label class="form-label-h">Min Stock</label>
-                            <div class="form-input-h" style="max-width: 80px;">{{ form.min_stock }}</div>
-                            <label class="form-label-h">Max Stock</label>
-                            <div class="form-input-h" style="max-width: 80px;">{{ form.max_stock }}</div>
-                        </div>
-
-                        <div class="form-group-h ">
-                            <div class="hidden">
-                            <label class="form-label-h">Re-Order</label>
-                            <div class="form-input-h" style="max-width: 80px;">{{ form.reorder }}</div>
-                            </div>
-                            
-                        </div>
-                    </div>
-                </div>
-
+              
                 <!-- Pricing -->
-                <div class="surface p-4 rounded-lg border border-[var(--border-color)]">
+                <div class="surface p-4 rounded-lg border border-[var(--border-color)] hidden">
                     <div class="section-title text-orange-700">Price Settings</div>
                     <div class="space-y-1">
                         <div class="form-group-h hidden">
@@ -992,29 +1088,47 @@
                                 <label class="form-label-h">Variant Title</label>
                                 <div class="form-input-h">{{ form.variant_title }}</div>
                             </div>
+                            
                             <div class="form-group-h">
-                                <label class="form-label-h">Processor</label>
-                                <div class="form-input-h">{{ form.processor }}</div>
+                                <label class="form-label-h">Model NO</label>
+                                <div class="form-input-h">{{ form.model_no }}</div>
                             </div>
+
                             <div class="form-group-h">
-                                <label class="form-label-h">RAM</label>
-                                <div class="form-input-h">{{ form.ram }}</div>
+                                <label class="form-label-h">Spax Details</label>
+                                <div class="form-input-h">{{ form.spax_detail }}</div>
                             </div>
-                            <div class="form-group-h">
-                                <label class="form-label-h">Storage</label>
-                                <div class="form-input-h">{{ form.storage }}</div>
-                            </div>
-                            <div class="form-group-h">
-                                <label class="form-label-h">Color</label>
-                                <div class="form-input-h">{{ form.color }}</div>
-                            </div>
-                            <div class="form-group-h hidden">
-                                <label class="form-label-h">Model Year</label>
-                                <div class="form-input-h">{{ form.model_year }}</div>
-                            </div>
-                            <div class="form-group-h hidden">
-                                <label class="form-label-h">Is Variant</label>
-                                <div class="form-input-h">{{ form.is_variant }}</div>
+
+
+                            <div hidden>
+
+                            
+
+                                <div class="form-group-h">
+                                    <label class="form-label-h">Processor</label>
+                                    <div class="form-input-h">{{ form.processor }}</div>
+                                </div>
+                                <div class="form-group-h">
+                                    <label class="form-label-h">RAM</label>
+                                    <div class="form-input-h">{{ form.ram }}</div>
+                                </div>
+                                <div class="form-group-h">
+                                    <label class="form-label-h">Storage</label>
+                                    <div class="form-input-h">{{ form.storage }}</div>
+                                </div>
+                                <div class="form-group-h">
+                                    <label class="form-label-h">Color</label>
+                                    <div class="form-input-h">{{ form.color }}</div>
+                                </div>
+                                <div class="form-group-h hidden">
+                                    <label class="form-label-h">Model Year</label>
+                                    <div class="form-input-h">{{ form.model_year }}</div>
+                                </div>
+                                <div class="form-group-h hidden">
+                                    <label class="form-label-h">Is Variant</label>
+                                    <div class="form-input-h">{{ form.is_variant }}</div>
+                                </div>
+
                             </div>
                         </div>
                     </div>
@@ -1026,10 +1140,10 @@
                         </div>
                         <div class="space-y-1">
                             <div class="form-group-h">
-                                <label class="form-label-h">Serial / IMEI 1</label>
+                                <label class="form-label-h">Serial No</label>
                                 <div class="form-input-h">{{ form.serial_no }}</div>
                             </div>
-                            <div class="form-group-h">
+                            <div class="form-group-h hidden">
                                 <label class="form-label-h">IMEI 2 / Engine</label>
                                 <div class="form-input-h">{{ form.serial_no2 }}</div>
                             </div>
@@ -1074,7 +1188,7 @@
             <!-- Unit Groups -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
                 <!-- Base Unit -->
-                <div class="surface p-4 rounded-lg border border-[var(--border-color)]">
+                <div class="surface p-4 rounded-lg border border-[var(--border-color)] hidden">
                     <div class="section-title text-blue-600">
                         <i class="fas fa-box"></i> Base Unit Details
                     </div>
@@ -1220,7 +1334,33 @@
         </div>
 
 
-        
+        <div class="footer-actions-left">
+    <button type="button" class="btn-action btn-clear" onclick="window.location.reload()" title="New (Alt+N)">
+        <i class="fas fa-redo"></i> New <kbd>Alt+N</kbd>
+    </button>
+    <button type="button" class="btn-action btn-list" id='viewListBtn' title="List (Alt+L)">
+        <i class="fas fa-list"></i> List <kbd>F3</kbd>
+    </button>
+    <button type="button" class="btn-action btn-list" id='copySameItemBtn' title="Copy (Alt+C)">
+        <i class="fas fa-copy"></i> Copy <kbd>Alt+C</kbd>
+    </button>
+    <button type="button" class="btn-action btn-delete" id='delete_inventory_item' title="Delete (Alt+D)">
+        <i class="fas fa-trash"></i> Delete <kbd>Alt+D</kbd>
+    </button>
+</div>
+
+<style>
+kbd {
+    background: rgba(0,0,0,0.2);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 10px;
+    margin-left: 5px;
+    font-family: inherit;
+}
+</style>
+
+{% comment %}         
         <div class="footer-actions-left">
             <button type="button" class="btn-action btn-clear" onclick="window.location.reload()">
                 <i class="fas fa-redo"></i> New
@@ -1234,7 +1374,7 @@
             <button type="button" class="btn-action btn-delete" id='delete_inventory_item'>
                 <i class="fas fa-trash"></i> Delete
             </button>
-        </div>
+        </div> {% endcomment %}
         
     </div>
 </div>

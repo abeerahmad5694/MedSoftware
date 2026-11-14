@@ -69,6 +69,9 @@ export function buildBillPayload({
           condition: s.condition || "NEW",
           model_year: (s.model_year || "").trim(),
           warranty_end: s.warranty_end || null,
+          model_no: s.model_no || null,
+          spax_detail: s.spax_detail || null,
+          base_price: Number(s.base_price ?? 0),
           cost: Number(s.cost || 0),
         });
       }

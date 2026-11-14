@@ -69,60 +69,77 @@ if (zoomOutBtn) {
 
 // _______________________ Key Events Control ____________________
 document.addEventListener("keydown", function (e) {
-  if (e.ctrlKey && e.key.toLowerCase() === "d") {
+  const triggerShortcut = (action) => {
     e.preventDefault();
-    if (deliveryCharges) deliveryCharges.focus();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    if (typeof action === "function") action();
+  };
+
+  if (e.ctrlKey && e.key.toLowerCase() === "d") {
+    return triggerShortcut(() => {
+      if (deliveryCharges) deliveryCharges.focus();
+    });
   }
 
   if (e.ctrlKey && e.key.toLowerCase() === "i") {
-    e.preventDefault();
-    if (old_inv_search) {
-      old_inv_search.scrollIntoView({ behavior: "smooth", block: "center" });
-      old_inv_search.focus();
-    }
+    return triggerShortcut(() => {
+      if (old_inv_search) {
+        old_inv_search.scrollIntoView({ behavior: "smooth", block: "center" });
+        old_inv_search.focus();
+      }
+    });
   }
 
   if (e.ctrlKey && e.key.toLowerCase() === "l") {
-    e.preventDefault();
-    if (load_bill) {
-      load_bill.scrollIntoView({ behavior: "smooth", block: "center" });
-      load_bill.focus();
-    }
+    return triggerShortcut(() => {
+      if (load_bill) {
+        load_bill.scrollIntoView({ behavior: "smooth", block: "center" });
+        load_bill.focus();
+      }
+    });
   }
 
   if (e.altKey && e.key.toLowerCase() === "n") {
-    e.preventDefault();
-    e.stopPropagation();
-    if (btnNewBill) btnNewBill.click();
+    return triggerShortcut(() => {
+      if (btnNewBill) btnNewBill.click();
+    });
   }
 
   if (e.ctrlKey && e.key.toLowerCase() === "q") {
-    e.preventDefault();
-    if (btnConvertToBill) btnConvertToBill.click();
+    return triggerShortcut(() => {
+      if (btnConvertToBill) btnConvertToBill.click();
+    });
   }
   if (e.ctrlKey && e.key.toLowerCase() === "s") {
-    e.preventDefault();
-    if (btnSaveBill) btnSaveBill.click();
+    return triggerShortcut(() => {
+      if (btnSaveBill) btnSaveBill.click();
+    });
   }
   if (e.altKey && e.key.toLowerCase() === "w") {
-    e.preventDefault();
-    if (btnConvertToWholesale) btnConvertToWholesale.click();
+    return triggerShortcut(() => {
+      if (btnConvertToWholesale) btnConvertToWholesale.click();
+    });
   }
   if (e.altKey && e.key.toLowerCase() === "s") {
-    e.preventDefault();
-    if (btnSelectClient) btnSelectClient.click();
+    return triggerShortcut(() => {
+      if (btnSelectClient) btnSelectClient.click();
+    });
   }
   if (e.altKey && e.key.toLowerCase() === "m") {
-    e.preventDefault();
-    if (multiline) multiline.click();
+    return triggerShortcut(() => {
+      if (multiline) multiline.click();
+    });
   }
   if (e.altKey && e.key.toLowerCase() === "d") {
-    e.preventDefault();
-    if (directPrinting) directPrinting.click();
+    return triggerShortcut(() => {
+      if (directPrinting) directPrinting.click();
+    });
   }
   if (e.altKey && e.key.toLowerCase() === "b") {
-    e.preventDefault();
-    if (barcodeScanCheckbox) barcodeScanCheckbox.click();
+    return triggerShortcut(() => {
+      if (barcodeScanCheckbox) barcodeScanCheckbox.click();
+    });
   } else if (e.altKey) {
     let modeValue = null;
 
@@ -146,28 +163,29 @@ document.addEventListener("keydown", function (e) {
     }
 
     if (modeValue) {
-      e.preventDefault();
+      return triggerShortcut(() => {
+        // Find matching radio input by value
+        const targetRadio = document.querySelector(
+          `input[name="price_mode"][value="${modeValue}"]`,
+        );
 
-      // Find matching radio input by value
-      const targetRadio = document.querySelector(
-        `input[name="price_mode"][value="${modeValue}"]`,
-      );
-
-      if (targetRadio && !targetRadio.checked) {
-        targetRadio.checked = true;
-        // This fires your existing priceModeRadios event listener
-        targetRadio.dispatchEvent(new Event("change", { bubbles: true }));
-      }
+        if (targetRadio && !targetRadio.checked) {
+          targetRadio.checked = true;
+          // This fires your existing priceModeRadios event listener
+          targetRadio.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      });
     }
   }
 
   // Escape to search
   if (e.key === "Escape") {
-    e.preventDefault();
-    if (searchInput) {
-      searchInput.focus();
-      searchInput.value = "";
-    }
+    return triggerShortcut(() => {
+      if (searchInput) {
+        searchInput.focus();
+        searchInput.value = "";
+      }
+    });
   }
 
   // Row navigation keys
@@ -368,6 +386,8 @@ document.addEventListener("keydown", function (e) {
       if (currentIndex === -1) return;
 
       e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
 
       // ------------------------------------------------
       // If this is NOT the last row:
@@ -397,6 +417,7 @@ document.addEventListener("keydown", function (e) {
         searchInput.focus();
         searchInput.select?.();
       }
+      return;
     }
   }
 });

@@ -34,6 +34,7 @@ def _build_product_payload(product, weight_total=None):
         'barcode':   product.barcode  or '',
         'manualbc':  product.manualbc or '',
         'category':  product.category.name if product.category_id else '',
+        'category_id':  product.category_id if product.category_id else '',
 
         # ── Scan Weight ──────────────────────────────────────────────────
         'weight_total': float(weight_total) if weight_total else 1,
@@ -58,6 +59,7 @@ def _build_product_payload(product, weight_total=None):
         # ── Wholesale  (modeId: 4) ───────────────────────────────────────
         'ws_price':    float(product.ws_price    or 0),
         'ws_disc_per': float(product.ws_disc_per or 0),
+        'tracking_type': product.tracking_type or None,
     }
 
 

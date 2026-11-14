@@ -1113,7 +1113,7 @@
           </table>
         </div>
 
-        <div style="margin-top: 12px; display: flex; gap: 8px">
+        <div style="margin-top: 12px; display: flex; gap: 8px" hidden>
           <span class="hint"
             >System fields: serial_no, serial_no2, color, processor, ram,
             storage, condition, model_year, warranty_end, individual_cost</span
@@ -1609,6 +1609,9 @@
       {value:'model_year', text:'Model Year'},
       {value:'warranty_end', text:'Warranty End Date'},
       {value:'individual_cost', text:'Buying Cost'},
+      {value:'model_no', text:'Model No'},
+      {value:'spax_detail', text:'Spax Detail'},
+      {value:'base_price', text:'Sale Price'},
     ];
     // == = Serial Fields Config Logic == =
     {% comment %} let serialConfig = {{ config.inventory.serial_fields_config|default:"{}"|safe }};

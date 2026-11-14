@@ -68,7 +68,7 @@
     border-radius: var(--gsm-radius-xl);
     box-shadow: var(--gsm-shadow-xl), 0 0 0 1px rgba(0, 0, 0, .06);
     width: 100%;
-    max-width: 960px;
+    max-width: 80%;
     height: 82vh;
     max-height: 740px;
     display: flex;

@@ -175,6 +175,106 @@
     .search-input {
         min-width: 250px;
     }
+    
+    /* Summary Metric Cards */
+    .metrics-cards-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        padding: 1rem 1.5rem 0 1.5rem;
+    }
+    .metric-card {
+        background: #fff;
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        box-shadow: 0 0.15rem 1rem 0 rgba(58, 59, 69, 0.08);
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        border-left: 4px solid #4e73df;
+    }
+    .metric-card.metric-valuation { border-left-color: #4e73df; }
+    .metric-card.metric-stock { border-left-color: #1cc88a; }
+    .metric-card.metric-pur { border-left-color: #36b9cc; }
+    .metric-card.metric-sold { border-left-color: #f6c23e; }
+
+    .metric-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+    }
+    .metric-valuation .metric-icon { background: rgba(78, 115, 223, 0.12); color: #4e73df; }
+    .metric-stock .metric-icon { background: rgba(28, 200, 138, 0.12); color: #1cc88a; }
+    .metric-pur .metric-icon { background: rgba(54, 185, 204, 0.12); color: #36b9cc; }
+    .metric-sold .metric-icon { background: rgba(246, 194, 62, 0.12); color: #f6c23e; }
+
+    .metric-data {
+        display: flex;
+        flex-direction: column;
+    }
+    .metric-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #858796;
+        letter-spacing: 0.5px;
+    }
+    .metric-value {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #5a5c69;
+        margin-top: 2px;
+    }
+
+    /* Group Row Headers */
+    .group-header-row td {
+        background: #eaecf4 !important;
+        padding: 0.65rem 0.85rem !important;
+        border-top: 2px solid #d1d3e2;
+        border-bottom: 2px solid #d1d3e2;
+        color: #2e59d9;
+        font-weight: 700;
+    }
+    .group-header-flex {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+    }
+    .group-badge {
+        background: #4e73df;
+        color: #fff;
+        padding: 0.15rem 0.5rem;
+        border-radius: 12px;
+        font-size: 0.72rem;
+        font-weight: 600;
+    }
+    .group-stat-chip {
+        background: #fff;
+        border: 1px solid #d1d3e2;
+        padding: 0.15rem 0.55rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        color: #5a5c69;
+    }
+    .group-stat-chip b {
+        color: #2e59d9;
+    }
+    .summary-group-title {
+        font-weight: 700;
+        color: #2e59d9;
+    }
+    tfoot td {
+        background: #f1f3f9 !important;
+        font-weight: 700;
+        color: #3a3b45;
+        border-top: 2px solid #b7b9cc !important;
+        border-bottom: 2px solid #b7b9cc !important;
+    }
 </style>
 {% endblock %}
 
@@ -208,12 +308,57 @@
         </form>
     </div>
 
+    <!-- Summary Metric Cards -->
+    <div class="metrics-cards-row">
+        {% if has_cost_perm %}
+        <div class="metric-card metric-valuation">
+            <div class="metric-icon"><i class="fas fa-coins"></i></div>
+            <div class="metric-data">
+                <span class="metric-label">Total Inventory Valuation</span>
+                <span class="metric-value" id="kpiValuation">Rs {{ total_valuation|floatformat:2 }}</span>
+            </div>
+        </div>
+        {% endif %}
+        <div class="metric-card metric-stock">
+            <div class="metric-icon"><i class="fas fa-boxes"></i></div>
+            <div class="metric-data">
+                <span class="metric-label">Total Stock Balance</span>
+                <span class="metric-value" id="kpiBalQty">{{ total_bal_qty|floatformat:0 }}</span>
+            </div>
+        </div>
+        {% if has_cost_perm %}
+        <div class="metric-card metric-pur">
+            <div class="metric-icon"><i class="fas fa-arrow-circle-down"></i></div>
+            <div class="metric-data">
+                <span class="metric-label">Total Purchased Qty</span>
+                <span class="metric-value" id="kpiPurQty">{{ total_pur_qty|floatformat:0 }}</span>
+            </div>
+        </div>
+        {% endif %}
+        <div class="metric-card metric-sold">
+            <div class="metric-icon"><i class="fas fa-arrow-circle-up"></i></div>
+            <div class="metric-data">
+                <span class="metric-label">Total Sold Qty</span>
+                <span class="metric-value" id="kpiSaleQty">{{ total_sale_qty|floatformat:0 }}</span>
+            </div>
+        </div>
+    </div>
+
     <!-- Filters Section -->
     <div class="filters-bar">
         <div class="field-group">
-            <input type="text" class="form-input search-input" id="searchFilter" placeholder="Search product, category, company...">
+            <input type="text" class="form-input search-input" id="searchFilter" placeholder="Search product, category, company/brand...">
         </div>
         
+        <div class="field-group">
+            <select class="filter-select" id="categoryFilter">
+                <option value="all">All Categories</option>
+                {% for cat in categories_list %}
+                <option value="{{ cat }}">{{ cat }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
         <div class="field-group">
             <select class="filter-select" id="balanceFilter">
                 <option value="all">All Items</option>
@@ -222,9 +367,22 @@
                 <option value="zero">Only Zero Balance</option>
             </select>
         </div>
+
+        <div class="field-group">
+            <select class="filter-select" id="groupByFilter">
+                <option value="none">Group By: None (Detailed)</option>
+                <option value="category">Group by Category</option>
+                <option value="company">Group by Brand / Company</option>
+                <option value="summary_category">Summary View: By Category</option>
+                <option value="summary_company">Summary View: By Brand</option>
+            </select>
+        </div>
         
-        <div style="margin-left: auto; font-size: 0.85rem; color: #858796;">
-            <strong>Total Items:</strong> <span id="recordCount">0</span>
+        <div style="margin-left: auto; display: flex; align-items: center; gap: 15px; font-size: 0.85rem; color: #858796;">
+            <div><strong>Items:</strong> <span id="recordCount">0</span></div>
+            {% if has_cost_perm %}
+            <div style="color: #4e73df; font-weight: 700;"><strong>Filtered Valuation:</strong> <span id="filteredValuation">0.00</span></div>
+            {% endif %}
         </div>
     </div>
 
@@ -232,11 +390,11 @@
     <div class="report-content">
         <div class="table-container">
             <table class="stock-table" id="stockTable">
-                <thead>
+                <thead id="tableHead">
                     <tr>
                         <th>Product Name</th>
                         <th>Category</th>
-                        <th>Company</th>
+                        <th>Manufacturer / Brand</th>
                         {% if has_cost_perm %}
                         <th class="text-right">Total Pur Qty</th>
                         <th class="text-right">Avg Pur Rate</th>
@@ -244,11 +402,17 @@
                         <th class="text-right">Total Sold Qty</th>
                         <th class="text-right">Avg Sale Rate</th>
                         <th class="text-right">Current Balance</th>
+                        {% if has_cost_perm %}
+                        <th class="text-right">Stock Valuation</th>
+                        {% endif %}
                     </tr>
                 </thead>
                 <tbody id="tableBody">
                     <!-- Rows rendered by JS -->
                 </tbody>
+                <tfoot id="tableFoot">
+                    <!-- Grand totals rendered by JS -->
+                </tfoot>
             </table>
         </div>
     </div>
@@ -260,29 +424,99 @@
     const rawData = JSON.parse('{{ data_json|escapejs }}');
     const hasCostPerm = {{ has_cost_perm|yesno:"true,false" }};
     
+    const tableHead = document.getElementById('tableHead');
     const tableBody = document.getElementById('tableBody');
+    const tableFoot = document.getElementById('tableFoot');
     const searchFilter = document.getElementById('searchFilter');
+    const categoryFilter = document.getElementById('categoryFilter');
     const balanceFilter = document.getElementById('balanceFilter');
+    const groupByFilter = document.getElementById('groupByFilter');
     const recordCount = document.getElementById('recordCount');
+    const filteredValuation = document.getElementById('filteredValuation');
+
+    const kpiValuation = document.getElementById('kpiValuation');
+    const kpiBalQty = document.getElementById('kpiBalQty');
+    const kpiPurQty = document.getElementById('kpiPurQty');
+    const kpiSaleQty = document.getElementById('kpiSaleQty');
     
     function getBalanceClass(qty) {
         if (qty > 0) return 'qty-positive';
         if (qty < 0) return 'qty-negative';
         return 'qty-zero';
     }
+
+    function formatNumber(num, decimals = 2) {
+        if (num === null || num === undefined || isNaN(num)) return '0';
+        return Number(num).toLocaleString(undefined, {
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals
+        });
+    }
+
+    function renderTableHeader(isSummary = false, summaryLabel = 'Group') {
+        if (isSummary) {
+            let html = `<tr>
+                <th>${summaryLabel}</th>
+                <th class="text-right">Products Count</th>`;
+            if (hasCostPerm) {
+                html += `
+                <th class="text-right">Total Pur Qty</th>
+                <th class="text-right">Avg Pur Rate</th>`;
+            }
+            html += `
+                <th class="text-right">Total Sold Qty</th>
+                <th class="text-right">Avg Sale Rate</th>
+                <th class="text-right">Current Balance</th>`;
+            if (hasCostPerm) {
+                html += `<th class="text-right">Total Valuation</th>`;
+            }
+            html += `</tr>`;
+            tableHead.innerHTML = html;
+        } else {
+            let html = `<tr>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Manufacturer / Brand</th>`;
+            if (hasCostPerm) {
+                html += `
+                <th class="text-right">Total Pur Qty</th>
+                <th class="text-right">Avg Pur Rate</th>`;
+            }
+            html += `
+                <th class="text-right">Total Sold Qty</th>
+                <th class="text-right">Avg Sale Rate</th>
+                <th class="text-right">Current Balance</th>`;
+            if (hasCostPerm) {
+                html += `<th class="text-right">Stock Valuation</th>`;
+            }
+            html += `</tr>`;
+            tableHead.innerHTML = html;
+        }
+    }
     
     function renderTable() {
-        const query = searchFilter.value.toLowerCase();
+        const query = searchFilter.value.trim().toLowerCase();
+        const catFilter = categoryFilter.value;
         const balFilter = balanceFilter.value;
+        const groupBy = groupByFilter.value;
         
         let filteredData = rawData.filter(item => {
+            // Category Filter
+            if (catFilter !== 'all' && item.category !== catFilter) {
+                return false;
+            }
+
             // Search Text Filter
-            const textMatch = 
-                item.prod_name.toLowerCase().includes(query) ||
-                item.category.toLowerCase().includes(query) ||
-                item.company.toLowerCase().includes(query);
-            
-            if (!textMatch) return false;
+            if (query) {
+                const textMatch = 
+                    (item.prod_name || '').toLowerCase().includes(query) ||
+                    (item.category || '').toLowerCase().includes(query) ||
+                    (item.company || '').toLowerCase().includes(query) ||
+                    (item.brand || '').toLowerCase().includes(query) ||
+                    (item.model_no || '').toLowerCase().includes(query);
+                
+                if (!textMatch) return false;
+            }
             
             // Balance Filter
             if (balFilter === 'positive' && item.bal_qty <= 0) return false;
@@ -291,37 +525,237 @@
             
             return true;
         });
-        
-        // Render Rows
-        tableBody.innerHTML = filteredData.map(item => {
-            const balClass = getBalanceClass(item.bal_qty);
-            
-            let html = `<tr>
-                <td><strong>${item.prod_name}</strong></td>
-                <td>${item.category}</td>
-                <td>${item.company}</td>`;
-                
+
+        // Totals accumulation
+        let totalItems = filteredData.length;
+        let sumPurQty = 0;
+        let sumPurVal = 0;
+        let sumSaleQty = 0;
+        let sumSaleVal = 0;
+        let sumBalQty = 0;
+        let sumValuation = 0;
+
+        filteredData.forEach(item => {
+            sumPurQty += (item.pur_qty || 0);
+            sumPurVal += ((item.pur_qty || 0) * (item.avg_pur_rate || 0));
+            sumSaleQty += (item.sale_qty || 0);
+            sumSaleVal += ((item.sale_qty || 0) * (item.avg_sale_rate || 0));
+            sumBalQty += (item.bal_qty || 0);
+            sumValuation += (item.valuation || 0);
+        });
+
+        // Update KPI metrics
+        if (kpiValuation) kpiValuation.textContent = `Rs ${formatNumber(sumValuation, 2)}`;
+        if (kpiBalQty) kpiBalQty.textContent = formatNumber(sumBalQty, 0);
+        if (kpiPurQty) kpiPurQty.textContent = formatNumber(sumPurQty, 0);
+        if (kpiSaleQty) kpiSaleQty.textContent = formatNumber(sumSaleQty, 0);
+        if (filteredValuation) filteredValuation.textContent = `Rs ${formatNumber(sumValuation, 2)}`;
+        recordCount.textContent = totalItems;
+
+        const totalCols = hasCostPerm ? 9 : 6;
+
+        // ────────────────── SUMMARY VIEW BY CATEGORY / BRAND ──────────────────
+        if (groupBy === 'summary_category' || groupBy === 'summary_company') {
+            const isCategory = groupBy === 'summary_category';
+            renderTableHeader(true, isCategory ? 'Category' : 'Manufacturer / Brand');
+
+            // Aggregate by group
+            const groupMap = {};
+            filteredData.forEach(item => {
+                const groupName = (isCategory ? item.category : item.company) || 'Unspecified';
+                if (!groupMap[groupName]) {
+                    groupMap[groupName] = {
+                        name: groupName,
+                        count: 0,
+                        pur_qty: 0,
+                        pur_val: 0,
+                        sale_qty: 0,
+                        sale_val: 0,
+                        bal_qty: 0,
+                        valuation: 0
+                    };
+                }
+                const g = groupMap[groupName];
+                g.count += 1;
+                g.pur_qty += (item.pur_qty || 0);
+                g.pur_val += ((item.pur_qty || 0) * (item.avg_pur_rate || 0));
+                g.sale_qty += (item.sale_qty || 0);
+                g.sale_val += ((item.sale_qty || 0) * (item.avg_sale_rate || 0));
+                g.bal_qty += (item.bal_qty || 0);
+                g.valuation += (item.valuation || 0);
+            });
+
+            const groupList = Object.values(groupMap).sort((a, b) => b.valuation - a.valuation || b.bal_qty - a.bal_qty);
+
+            tableBody.innerHTML = groupList.map(g => {
+                const avgPur = g.pur_qty > 0 ? (g.pur_val / g.pur_qty) : 0;
+                const avgSale = g.sale_qty > 0 ? (g.sale_val / g.sale_qty) : 0;
+                const balClass = getBalanceClass(g.bal_qty);
+
+                let row = `<tr>
+                    <td><span class="summary-group-title"><i class="${isCategory ? 'fas fa-folder' : 'fas fa-tag'} text-primary mr-1"></i> ${g.name}</span></td>
+                    <td class="text-right"><span class="badge badge-light" style="font-weight:600;">${g.count} items</span></td>`;
+                if (hasCostPerm) {
+                    row += `
+                    <td class="text-right">${formatNumber(g.pur_qty, 0)}</td>
+                    <td class="text-right">${formatNumber(avgPur, 2)}</td>`;
+                }
+                row += `
+                    <td class="text-right">${formatNumber(g.sale_qty, 0)}</td>
+                    <td class="text-right">${formatNumber(avgSale, 2)}</td>
+                    <td class="text-right"><span class="${balClass}">${formatNumber(g.bal_qty, 0)}</span></td>`;
+                if (hasCostPerm) {
+                    row += `<td class="text-right" style="font-weight:700; color:#4e73df;">${formatNumber(g.valuation, 2)}</td>`;
+                }
+                row += `</tr>`;
+                return row;
+            }).join('');
+
+            // Summary table footer
+            const avgOverallPur = sumPurQty > 0 ? (sumPurVal / sumPurQty) : 0;
+            const avgOverallSale = sumSaleQty > 0 ? (sumSaleVal / sumSaleQty) : 0;
+
+            let foot = `<tr>
+                <td><strong>GRAND TOTAL</strong></td>
+                <td class="text-right">${totalItems} items (${groupList.length} groups)</td>`;
             if (hasCostPerm) {
-                html += `
-                <td class="text-right">${item.pur_qty.toLocaleString()}</td>
-                <td class="text-right">${item.avg_pur_rate.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>`;
+                foot += `
+                <td class="text-right">${formatNumber(sumPurQty, 0)}</td>
+                <td class="text-right">${formatNumber(avgOverallPur, 2)}</td>`;
             }
-            
-            html += `
-                <td class="text-right">${item.sale_qty.toLocaleString()}</td>
-                <td class="text-right">${item.avg_sale_rate.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
-                <td class="text-right"><span class="${balClass}">${item.bal_qty.toLocaleString()}</span></td>
-            </tr>`;
-            
-            return html;
-        }).join('');
-        
-        recordCount.textContent = filteredData.length;
+            foot += `
+                <td class="text-right">${formatNumber(sumSaleQty, 0)}</td>
+                <td class="text-right">${formatNumber(avgOverallSale, 2)}</td>
+                <td class="text-right"><span class="${getBalanceClass(sumBalQty)}">${formatNumber(sumBalQty, 0)}</span></td>`;
+            if (hasCostPerm) {
+                foot += `<td class="text-right" style="color:#2e59d9;">Rs ${formatNumber(sumValuation, 2)}</td>`;
+            }
+            foot += `</tr>`;
+            tableFoot.innerHTML = foot;
+            return;
+        }
+
+        // ────────────────── DETAILED OR GROUPED TABLE VIEW ──────────────────
+        renderTableHeader(false);
+
+        if (groupBy === 'category' || groupBy === 'company') {
+            const isCategory = groupBy === 'category';
+            const groupMap = {};
+
+            filteredData.forEach(item => {
+                const groupName = (isCategory ? item.category : item.company) || 'Unspecified';
+                if (!groupMap[groupName]) groupMap[groupName] = [];
+                groupMap[groupName].push(item);
+            });
+
+            let fullHtml = '';
+            const sortedGroupNames = Object.keys(groupMap).sort();
+
+            sortedGroupNames.forEach(groupName => {
+                const itemsInGroup = groupMap[groupName];
+                let gBal = 0;
+                let gPurQty = 0;
+                let gSaleQty = 0;
+                let gVal = 0;
+
+                itemsInGroup.forEach(it => {
+                    gBal += (it.bal_qty || 0);
+                    gPurQty += (it.pur_qty || 0);
+                    gSaleQty += (it.sale_qty || 0);
+                    gVal += (it.valuation || 0);
+                });
+
+                // Group Header Row
+                fullHtml += `
+                <tr class="group-header-row">
+                    <td colspan="${totalCols}">
+                        <div class="group-header-flex">
+                            <span><i class="${isCategory ? 'fas fa-folder-open' : 'fas fa-building'}"></i> ${groupName}</span>
+                            <span class="group-badge">${itemsInGroup.length} items</span>
+                            <span class="group-stat-chip">Total Stock: <b>${formatNumber(gBal, 0)}</b></span>
+                            ${hasCostPerm ? `<span class="group-stat-chip">Group Valuation: <b>Rs ${formatNumber(gVal, 2)}</b></span>` : ''}
+                        </div>
+                    </td>
+                </tr>`;
+
+                // Item Rows
+                itemsInGroup.forEach(item => {
+                    const balClass = getBalanceClass(item.bal_qty);
+                    fullHtml += `<tr>
+                        <td><strong>${item.prod_name}</strong></td>
+                        <td>${item.category}</td>
+                        <td>${item.company}</td>`;
+                    if (hasCostPerm) {
+                        fullHtml += `
+                        <td class="text-right">${formatNumber(item.pur_qty, 0)}</td>
+                        <td class="text-right">${formatNumber(item.avg_pur_rate, 2)}</td>`;
+                    }
+                    fullHtml += `
+                        <td class="text-right">${formatNumber(item.sale_qty, 0)}</td>
+                        <td class="text-right">${formatNumber(item.avg_sale_rate, 2)}</td>
+                        <td class="text-right"><span class="${balClass}">${formatNumber(item.bal_qty, 0)}</span></td>`;
+                    if (hasCostPerm) {
+                        fullHtml += `<td class="text-right" style="font-weight:600;">${formatNumber(item.valuation, 2)}</td>`;
+                    }
+                    fullHtml += `</tr>`;
+                });
+            });
+
+            tableBody.innerHTML = fullHtml;
+        } else {
+            // Standard Flat Detailed View
+            tableBody.innerHTML = filteredData.map(item => {
+                const balClass = getBalanceClass(item.bal_qty);
+                let html = `<tr>
+                    <td><strong>${item.prod_name}</strong></td>
+                    <td>${item.category}</td>
+                    <td>${item.company}</td>`;
+                if (hasCostPerm) {
+                    html += `
+                    <td class="text-right">${formatNumber(item.pur_qty, 0)}</td>
+                    <td class="text-right">${formatNumber(item.avg_pur_rate, 2)}</td>`;
+                }
+                html += `
+                    <td class="text-right">${formatNumber(item.sale_qty, 0)}</td>
+                    <td class="text-right">${formatNumber(item.avg_sale_rate, 2)}</td>
+                    <td class="text-right"><span class="${balClass}">${formatNumber(item.bal_qty, 0)}</span></td>`;
+                if (hasCostPerm) {
+                    html += `<td class="text-right" style="font-weight:600;">${formatNumber(item.valuation, 2)}</td>`;
+                }
+                html += `</tr>`;
+                return html;
+            }).join('');
+        }
+
+        // Grand Total Sticky Footer
+        const avgOverallPur = sumPurQty > 0 ? (sumPurVal / sumPurQty) : 0;
+        const avgOverallSale = sumSaleQty > 0 ? (sumSaleVal / sumSaleQty) : 0;
+
+        let footHtml = `<tr>
+            <td><strong>GRAND TOTAL</strong></td>
+            <td>-</td>
+            <td>-</td>`;
+        if (hasCostPerm) {
+            footHtml += `
+            <td class="text-right">${formatNumber(sumPurQty, 0)}</td>
+            <td class="text-right">${formatNumber(avgOverallPur, 2)}</td>`;
+        }
+        footHtml += `
+            <td class="text-right">${formatNumber(sumSaleQty, 0)}</td>
+            <td class="text-right">${formatNumber(avgOverallSale, 2)}</td>
+            <td class="text-right"><span class="${getBalanceClass(sumBalQty)}">${formatNumber(sumBalQty, 0)}</span></td>`;
+        if (hasCostPerm) {
+            footHtml += `<td class="text-right" style="color:#2e59d9;">Rs ${formatNumber(sumValuation, 2)}</td>`;
+        }
+        footHtml += `</tr>`;
+        tableFoot.innerHTML = footHtml;
     }
     
     // Event Listeners for Filters
     searchFilter.addEventListener('input', renderTable);
+    categoryFilter.addEventListener('change', renderTable);
     balanceFilter.addEventListener('change', renderTable);
+    groupByFilter.addEventListener('change', renderTable);
     
     // Initial Render
     renderTable();

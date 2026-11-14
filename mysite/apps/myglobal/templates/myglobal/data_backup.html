@@ -1,0 +1,1046 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+  :root {
+    --db-primary: var(--color-primary, #fe5802);
+    --db-primary-hover: var(--color-primary-hover, #e04d00);
+    --db-primary-light: #fff7ed;
+    --db-border: var(--border-color, #e2e8f0);
+    --db-bg-card: var(--bg-surface, #ffffff);
+    --db-bg-canvas: var(--bg-canvas, #f8fafc);
+    --db-text-main: var(--text-main, #0f172a);
+    --db-text-muted: var(--text-muted, #64748b);
+    --db-success: #16a34a;
+    --db-success-light: #f0fdf4;
+    --db-warning: #f59e0b;
+    --db-warning-light: #fffbeb;
+    --db-danger: #dc2626;
+    --db-danger-light: #fef2f2;
+    --db-info: #0284c7;
+    --db-info-light: #f0f9ff;
+  }
+
+  .db-wrapper {
+    padding: 24px;
+    max-width: 1560px;
+    margin: 0 auto;
+    font-family: inherit;
+    color: var(--db-text-main);
+  }
+
+  /* ── Header ── */
+  .db-header {
+    background: var(--db-bg-card);
+    border: 1px solid var(--db-border);
+    border-radius: 14px;
+    padding: 20px 26px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  }
+
+  .db-header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .db-header-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--db-primary), #f97316);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 4px 12px rgba(254, 88, 2, 0.25);
+  }
+
+  .db-header-title h1 {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+
+  .db-header-title p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--db-text-muted);
+  }
+
+  .db-header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  /* ── Status Grid Cards ── */
+  .db-status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+
+  .db-status-card {
+    background: var(--db-bg-card);
+    border: 1px solid var(--db-border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .db-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .db-card-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--db-text-muted);
+  }
+
+  .db-card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .db-card-icon.primary { background: var(--db-primary-light); color: var(--db-primary); }
+  .db-card-icon.success { background: var(--db-success-light); color: var(--db-success); }
+  .db-card-icon.info { background: var(--db-info-light); color: var(--db-info); }
+  .db-card-icon.warning { background: var(--db-warning-light); color: var(--db-warning); }
+
+  .db-card-main {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--db-text-main);
+    word-break: break-all;
+    line-height: 1.25;
+  }
+
+  .db-card-sub {
+    font-size: 12px;
+    color: var(--db-text-muted);
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ── Tabs ── */
+  .db-tabs-bar {
+    display: flex;
+    gap: 12px;
+    border-bottom: 2px solid var(--db-border);
+    margin-bottom: 24px;
+  }
+
+  .db-tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--db-text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: -2px;
+    transition: all 0.15s ease;
+  }
+
+  .db-tab-btn:hover {
+    color: var(--db-text-main);
+  }
+
+  .db-tab-btn.active {
+    color: var(--db-primary);
+    border-bottom-color: var(--db-primary);
+  }
+
+  .db-tab-pane {
+    display: none;
+  }
+
+  .db-tab-pane.active {
+    display: block;
+  }
+
+  /* ── Panels & Cards ── */
+  .db-card {
+    background: var(--db-bg-card);
+    border: 1px solid var(--db-border);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  }
+
+  .db-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--db-border);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .db-card-header h2,
+  .db-card-header h3 {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* ── Buttons ── */
+  .btn-db {
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .btn-db-primary {
+    background: var(--db-primary);
+    color: #ffffff;
+  }
+
+  .btn-db-primary:hover {
+    background: var(--db-primary-hover);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(254, 88, 2, 0.25);
+  }
+
+  .btn-db-outline {
+    background: var(--db-bg-card);
+    border-color: var(--db-border);
+    color: var(--db-text-main);
+  }
+
+  .btn-db-outline:hover {
+    background: var(--db-bg-canvas);
+    border-color: var(--db-primary);
+    color: var(--db-primary);
+  }
+
+  .btn-db-danger {
+    background: var(--db-danger-light);
+    border-color: #fecaca;
+    color: var(--db-danger);
+  }
+
+  .btn-db-danger:hover {
+    background: var(--db-danger);
+    color: #ffffff;
+  }
+
+  .btn-db-warning {
+    background: var(--db-warning-light);
+    border-color: #fde68a;
+    color: #b45309;
+  }
+
+  .btn-db-warning:hover {
+    background: var(--db-warning);
+    color: #ffffff;
+  }
+
+  /* ── Form Inputs ── */
+  .db-input-group {
+    margin-bottom: 18px;
+  }
+
+  .db-input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--db-text-main);
+  }
+
+  .db-input-group .helper {
+    font-size: 11px;
+    color: var(--db-text-muted);
+    margin-top: 4px;
+    display: block;
+  }
+
+  .db-input {
+    width: 100%;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid var(--db-border);
+    background: var(--db-bg-card);
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--db-text-main);
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .db-input:focus {
+    border-color: var(--db-primary);
+    box-shadow: 0 0 0 3px rgba(254, 88, 2, 0.12);
+  }
+
+  /* ── Table Styling ── */
+  .db-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--db-border);
+    border-radius: 10px;
+  }
+
+  .db-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .db-table th {
+    background: var(--db-bg-canvas);
+    padding: 12px 16px;
+    font-weight: 800;
+    color: var(--db-text-muted);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--db-border);
+    text-align: left;
+  }
+
+  .db-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--db-border);
+    vertical-align: middle;
+  }
+
+  .db-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .db-table tr:hover td {
+    background: rgba(254, 88, 2, 0.02);
+  }
+
+  /* ── Badges ── */
+  .badge-tag {
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .badge-tag.success { background: var(--db-success-light); color: var(--db-success); }
+  .badge-tag.danger { background: var(--db-danger-light); color: var(--db-danger); }
+  .badge-tag.info { background: var(--db-info-light); color: var(--db-info); }
+  .badge-tag.warning { background: var(--db-warning-light); color: var(--db-warning); }
+
+  /* ── Loading Overlay ── */
+  .db-loading-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: #ffffff;
+  }
+
+  .db-loading-box {
+    background: var(--db-bg-card);
+    color: var(--db-text-main);
+    padding: 32px 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    text-align: center;
+    max-width: 440px;
+    width: 90%;
+  }
+
+  .db-spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid var(--db-border);
+    border-top-color: var(--db-primary);
+    border-radius: 50%;
+    animation: db-spin 0.8s linear infinite;
+    margin: 0 auto 16px auto;
+  }
+
+  @keyframes db-spin {
+    to { transform: rotate(360deg); }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="db-wrapper">
+
+  <!-- Header -->
+  <div class="db-header">
+    <div class="db-header-left">
+      <div class="db-header-icon">
+        <i class="fas fa-database"></i>
+      </div>
+      <div class="db-header-title">
+        <h1>Database Backup & Archive Studio</h1>
+        {% comment %} <p>100% Reliable, atomic, and compressed (.zip) database backup for MySQL and SQLite</p> {% endcomment %}
+      </div>
+    </div>
+    <div class="db-header-actions">
+      <button type="button" id="btnTopTriggerBackup" class="btn-db btn-db-primary">
+        <i class="fas fa-bolt"></i> Create Backup Now
+      </button>
+      <a href="{% url 'clear_data_page' %}" class="btn-db btn-db-outline">
+        <i class="fas fa-trash-can text-red-500"></i> Data Reset
+      </a>
+      <a href="{% url 'import_export_page' %}" class="btn-db btn-db-outline">
+        <i class="fas fa-file-import text-orange-500"></i> Import &amp; Export
+      </a>
+    </div>
+  </div>
+
+  <!-- Status Cards Grid -->
+  <div class="db-status-grid">
+    <!-- Database Engine -->
+    <div class="db-status-card">
+      <div class="db-card-top">
+        <span class="db-card-label">Active Database</span>
+        <div class="db-card-icon primary"><i class="fas fa-server"></i></div>
+      </div>
+      <div class="db-card-main">{{ db_info.engine_label }}</div>
+      <div class="db-card-sub hidden">
+        <span class="badge-tag info">{{ db_info.database_name }}</span>
+        {% if db_info.host %}
+        <span>• {{ db_info.host }}</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Backup Folder Status -->
+    <div class="db-status-card">
+      <div class="db-card-top">
+        <span class="db-card-label">Target Archive Folder</span>
+        <div class="db-card-icon success"><i class="fas fa-folder-open"></i></div>
+      </div>
+      <div class="db-card-main" style="font-size:15px;" title="{{ cfg.backup_dir }}">{{ cfg.backup_dir }}</div>
+      <div class="db-card-sub hidden">
+        {% if backup_dir_writable %}
+        <span class="badge-tag success"><i class="fas fa-check"></i> Writable</span>
+        {% else %}
+        <span class="badge-tag danger"><i class="fas fa-times"></i> Not Writable</span>
+        {% endif %}
+        <span>• {{ free_space_display }}</span>
+      </div>
+    </div>
+
+    <!-- Engine / Binary Availability -->
+    <div class="db-status-card hidden">
+      <div class="db-card-top">
+        <span class="db-card-label">Backup Engine Mechanism</span>
+        <div class="db-card-icon info"><i class="fas fa-microchip"></i></div>
+      </div>
+      <div class="db-card-main" style="font-size: 16px;">
+        {% if db_info.engine_code == 'mysql' %}
+          {% if mysqldump_found %}
+            <span class="text-green-600 font-bold">mysqldump 8.4 Ready</span>
+          {% else %}
+            <span class="text-red-500 font-bold">mysqldump Missing</span>
+          {% endif %}
+        {% else %}
+          <span class="text-green-600 font-bold">Python Native Online Backup</span>
+        {% endif %}
+      </div>
+      <div class="db-card-sub hidden">
+        {% if db_info.engine_code == 'mysql' %}
+          <span>Path: {{ cfg.mysqldump_bin_dir }}</span>
+        {% else %}
+          <span>Atomic page-level online replication</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Total Backups Stored -->
+    <div class="db-status-card">
+      <div class="db-card-top">
+        <span class="db-card-label">Existing Archives</span>
+        <div class="db-card-icon warning"><i class="fas fa-box-archive"></i></div>
+      </div>
+      <div class="db-card-main" id="statBackupsCount">{{ total_backups_count }} Backups</div>
+      <div class="db-card-sub hidden">
+        <span>Stored in destination folder</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div class="db-tabs-bar">
+    <button class="db-tab-btn active" data-tab="tab-archives">
+      <i class="fas fa-file-zipper"></i> Available Backups ({{ total_backups_count }})
+    </button>
+    <button class="db-tab-btn" data-tab="tab-settings">
+      <i class="fas fa-sliders"></i> Path &amp; Engine Settings
+    </button>
+    <button class="db-tab-btn" data-tab="tab-guide">
+      <i class="fas fa-circle-question"></i> Restoration Guide
+    </button>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════════
+       TAB 1: AVAILABLE BACKUPS
+       ═════════════════════════════════════════════════════════ -->
+  <div id="tab-archives" class="db-tab-pane active">
+    <div class="db-card">
+      <div class="db-card-header">
+        <h3><i class="fas fa-clock-rotate-left text-orange-500"></i> Backup Archives History</h3>
+        <div style="display:flex; gap:10px;">
+          <button type="button" id="btnRefreshList" class="btn-db btn-db-outline text-xs" style="height:34px;">
+            <i class="fas fa-sync-alt"></i> Refresh List
+          </button>
+          <button type="button" id="btnMainTriggerBackup" class="btn-db btn-db-primary text-xs" style="height:34px;">
+            <i class="fas fa-plus"></i> New Backup
+          </button>
+        </div>
+      </div>
+
+      <div class="db-table-wrapper">
+        <table class="db-table" id="backupsTable">
+          <thead>
+            <tr>
+              <th style="width: 40px;">#</th>
+              <th>Archive Filename</th>
+              <th style="width: 140px;">File Size</th>
+              <th style="width: 190px;">Created Date &amp; Time</th>
+              <th style="width: 250px; text-align:right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="backupsTableBody">
+            {% if backups %}
+              {% for b in backups %}
+              <tr data-filename="{{ b.file_name }}">
+                <td style="color:var(--db-text-muted); font-weight:700;">{{ forloop.counter }}</td>
+                <td>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <i class="fas fa-file-zipper text-orange-500 text-base"></i>
+                    <strong style="color:var(--db-text-main);">{{ b.file_name }}</strong>
+                  </div>
+                </td>
+                <td><span class="badge-tag info">{{ b.file_size_display }}</span></td>
+                <td style="color:var(--db-text-muted); font-size:12px;">{{ b.modified_time }}</td>
+                <td style="text-align:right;">
+                  <button type="button" class="btn-db btn-db-warning text-xs btn-restore-file" data-file="{{ b.file_name }}" style="height:30px; padding:0 10px;" title="Restore database from this backup">
+                    <i class="fas fa-rotate-left"></i> Restore
+                  </button>
+                  <a href="{% url 'download_backup_file' b.file_name %}" class="btn-db btn-db-outline text-xs" style="height:30px; padding:0 10px; margin-left:4px;" title="Download zip file">
+                    <i class="fas fa-download"></i> Download
+                  </a>
+                  <button type="button" class="btn-db btn-db-danger text-xs btn-delete-file" data-file="{{ b.file_name }}" style="height:30px; padding:0 10px; margin-left:4px;" title="Delete backup archive">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+              {% endfor %}
+            {% else %}
+              <tr id="emptyRow">
+                <td colspan="5" style="text-align:center; padding:36px; color:var(--db-text-muted);">
+                  <i class="fas fa-box-open text-3xl mb-2 text-gray-400 block"></i>
+                  No backup archives found in <code>{{ cfg.backup_dir }}</code>.<br>
+                  Click <strong>"Create Backup Now"</strong> above to generate your first backup.
+                </td>
+              </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════════
+       TAB 2: PATH & ENGINE SETTINGS
+       ═════════════════════════════════════════════════════════ -->
+  <div id="tab-settings" class="db-tab-pane">
+    <div class="db-card">
+      <div class="db-card-header">
+        <h3><i class="fas fa-sliders text-orange-500"></i> Configure Backup Paths &amp; Binaries</h3>
+        <span style="font-size:12px; color:var(--db-text-muted);">Adjust destination drive and MySQL tools path</span>
+      </div>
+
+      <form id="frmBackupSettings" onsubmit="return false;">
+        <!-- Destination Backup Directory -->
+        <div class="db-input-group">
+          <label for="txtBackupDir">
+            <i class="fas fa-folder-closed text-orange-500 mr-1"></i> Destination Backup Folder Path
+          </label>
+          <input type="text" id="txtBackupDir" class="db-input" value="{{ cfg.backup_dir }}" placeholder="e.g. D:\AlphaPOS-Backup" required>
+          <span class="helper">
+            All generated <code>.zip</code> backups will be placed here. Directory will be created automatically if missing.
+          </span>
+        </div>
+
+        <!-- mysqldump.exe Directory -->
+        <div class="db-input-group">
+          <label for="txtMysqlBin">
+            <i class="fas fa-terminal text-blue-500 mr-1"></i> mysqldump.exe Directory Path (For MySQL)
+          </label>
+          <input type="text" id="txtMysqlBin" class="db-input" value="{{ cfg.mysqldump_bin_dir }}" placeholder="e.g. D:\AlphaPOS\server\bin\mysql\mysql-8.4.3-winx64\bin">
+          <span class="helper">
+            Path to the folder holding <code>mysqldump.exe</code>. Default is <code>D:\AlphaPOS\server\bin\mysql\mysql-8.4.3-winx64\bin</code>.
+          </span>
+        </div>
+
+        <!-- SQLite Directory (Optional) -->
+        <div class="db-input-group">
+          <label for="txtSqliteBin">
+            <i class="fas fa-database text-green-500 mr-1"></i> SQLite Directory Path (Optional)
+          </label>
+          <input type="text" id="txtSqliteBin" class="db-input" value="{{ cfg.sqlite_bin_dir }}" placeholder="e.g. D:\AlphaPOS\AlphaPOS\sqlite3">
+          <span class="helper">
+            Optional custom path for SQLite tools. Python standard library handles SQLite natively with zero external dependencies.
+          </span>
+        </div>
+
+        <!-- Path Verification Result Box -->
+        <div id="pathVerificationBox" style="display:none; padding:14px; border-radius:8px; margin-bottom:18px; font-size:13px;">
+          <!-- Dynamically filled -->
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:24px;">
+          <button type="button" id="btnTestPaths" class="btn-db btn-db-outline">
+            <i class="fas fa-vial"></i> Test &amp; Verify Paths
+          </button>
+          <button type="button" id="btnSaveSettings" class="btn-db btn-db-primary">
+            <i class="fas fa-floppy-disk"></i> Save Settings
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════════
+       TAB 3: GUIDE & RESTORATION
+       ═════════════════════════════════════════════════════════ -->
+  <div id="tab-guide" class="db-tab-pane">
+    <div class="db-card">
+      <div class="db-card-header">
+        <h3><i class="fas fa-book-open text-orange-500"></i> Database Restoration &amp; Architecture Notes</h3>
+      </div>
+      <div style="font-size:13px; line-height:1.7; color:var(--db-text-main);">
+        <h4 style="font-weight:800; margin-bottom:6px;">1. Pure Windows &amp; Python Built-in Architecture</h4>
+        <p style="color:var(--db-text-muted); margin-bottom:16px;">
+          This module uses <strong>100% standard Python libraries</strong> (<code>zipfile</code>, <code>sqlite3</code>, <code>subprocess</code>, <code>os</code>). There are no third-party package dependencies and no pip installs required.
+        </p>
+
+        <h4 style="font-weight:800; margin-bottom:6px;">2. SQLite Backup Mechanics</h4>
+        <p style="color:var(--db-text-muted); margin-bottom:16px;">
+          When running SQLite, the engine uses Python's native <code>sqlite3.Connection.backup()</code> API. This creates an <strong>atomic, consistent snapshot</strong> without locking or stopping the POS server. The output <code>.zip</code> contains the raw <code>db.sqlite3</code> file ready for instant restore.
+        </p>
+
+        <h4 style="font-weight:800; margin-bottom:6px;">3. MySQL Backup Mechanics</h4>
+        <p style="color:var(--db-text-muted); margin-bottom:16px;">
+          When running MySQL, the engine executes <code>mysqldump.exe</code> with <code>--single-transaction --quick --hex-blob --routines --triggers --events</code>. It writes directly to a temporary stream and compresses it into a final <code>.zip</code> file with Deflate compression.
+        </p>
+
+        <h4 style="font-weight:800; margin-bottom:6px;">4. How to Call from Python / Cron / Celery</h4>
+        <p style="color:var(--db-text-muted); margin-bottom:16px;">
+          You can trigger this backup from anywhere in your codebase using a single function call:
+          <pre style="background:var(--db-bg-canvas); padding:12px; border-radius:8px; border:1px solid var(--db-border); font-family:monospace; margin-top:6px;">
+from apps.myglobal.views.data_backup import perform_database_backup
+
+# Default settings:
+result = perform_database_backup()
+print(result['backup_file'])
+
+# Or with custom destination:
+result = perform_database_backup(destination_dir=r"D:\MyCustomBackup")
+          </pre>
+        </p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Loading / Processing Modal Overlay -->
+<div id="loadingOverlay" class="db-loading-overlay">
+  <div class="db-loading-box">
+    <div class="db-spinner"></div>
+    <h3 id="loadingTitle" style="font-size:17px; font-weight:800; margin:0 0 8px 0;">Backing Up Database</h3>
+    <p id="loadingSubtitle" style="font-size:13px; color:var(--db-text-muted); margin:0;">
+      Extracting database contents and compressing into ZIP archive. Please do not close this window...
+    </p>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function() {
+  'use strict';
+
+  // ── CSRF helper ──
+  function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+      const cookies = document.cookie.split(';');
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+          cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+          break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+  const csrftoken = getCookie('csrftoken');
+
+  // ── Tab Navigation ──
+  document.querySelectorAll('.db-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.db-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.db-tab-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const tabId = btn.getAttribute('data-tab');
+      document.getElementById(tabId)?.classList.add('active');
+    });
+  });
+
+  // ── Loading helpers ──
+  const loadingOverlay = document.getElementById('loadingOverlay');
+  const loadingTitle = document.getElementById('loadingTitle');
+  const loadingSubtitle = document.getElementById('loadingSubtitle');
+
+  function showLoading(title, subtitle) {
+    if (title) loadingTitle.textContent = title;
+    if (subtitle) loadingSubtitle.textContent = subtitle;
+    loadingOverlay.style.display = 'flex';
+  }
+
+  function hideLoading() {
+    loadingOverlay.style.display = 'none';
+  }
+
+  // ── Escape HTML ──
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  // ── Trigger Backup Action ──
+  async function triggerBackup() {
+    showLoading('Executing Database Backup', 'Running atomic snapshot and Deflate compression...');
+
+    try {
+      const resp = await fetch("{% url 'execute_backup' %}", {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': csrftoken,
+        },
+        body: JSON.stringify({
+          backup_dir: document.getElementById('txtBackupDir')?.value || '',
+          mysqldump_bin_dir: document.getElementById('txtMysqlBin')?.value || '',
+        })
+      });
+
+      const data = await resp.json();
+      hideLoading();
+
+      if (data.success) {
+        alert(`Success!\n\n${data.message}\nFile: ${data.file_name}\nSize: ${data.file_size_display}\nDuration: ${data.duration_seconds}s`);
+        await reloadBackupsList();
+      } else {
+        alert(`Backup Failed:\n\n${data.message || data.error}`);
+      }
+    } catch (err) {
+      hideLoading();
+      alert('Network or server error during backup: ' + err.message);
+    }
+  }
+
+  document.getElementById('btnTopTriggerBackup')?.addEventListener('click', triggerBackup);
+  document.getElementById('btnMainTriggerBackup')?.addEventListener('click', triggerBackup);
+
+  // ── Reload Backups List Table ──
+  async function reloadBackupsList() {
+    try {
+      const resp = await fetch("{% url 'list_backups_api' %}");
+      const data = await resp.json();
+      if (!data.ok) return;
+
+      const tbody = document.getElementById('backupsTableBody');
+      const backups = data.backups || [];
+      document.getElementById('statBackupsCount').textContent = `${backups.length} Backups`;
+
+      if (backups.length === 0) {
+        tbody.innerHTML = `
+          <tr id="emptyRow">
+            <td colspan="5" style="text-align:center; padding:36px; color:var(--db-text-muted);">
+              <i class="fas fa-box-open text-3xl mb-2 text-gray-400 block"></i>
+              No backup archives found.<br>
+              Click <strong>"Create Backup Now"</strong> above to generate your first backup.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      let html = '';
+      backups.forEach((b, idx) => {
+        html += `
+          <tr data-filename="${escapeHtml(b.file_name)}">
+            <td style="color:var(--db-text-muted); font-weight:700;">${idx + 1}</td>
+            <td>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <i class="fas fa-file-zipper text-orange-500 text-base"></i>
+                <strong style="color:var(--db-text-main);">${escapeHtml(b.file_name)}</strong>
+              </div>
+            </td>
+            <td><span class="badge-tag info">${escapeHtml(b.file_size_display)}</span></td>
+            <td style="color:var(--db-text-muted); font-size:12px;">${escapeHtml(b.modified_time)}</td>
+            <td style="text-align:right;">
+              <button type="button" class="btn-db btn-db-warning text-xs btn-restore-file" data-file="${escapeHtml(b.file_name)}" style="height:30px; padding:0 10px;" title="Restore database from this backup">
+                <i class="fas fa-rotate-left"></i> Restore
+              </button>
+              <a href="/myglobal/api/data-backup/download/${encodeURIComponent(b.file_name)}/" class="btn-db btn-db-outline text-xs" style="height:30px; padding:0 10px; margin-left:4px;" title="Download zip file">
+                <i class="fas fa-download"></i> Download
+              </a>
+              <button type="button" class="btn-db btn-db-danger text-xs btn-delete-file" data-file="${escapeHtml(b.file_name)}" style="height:30px; padding:0 10px; margin-left:4px;" title="Delete backup archive">
+                <i class="fas fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+      tbody.innerHTML = html;
+      bindDeleteButtons();
+      bindRestoreButtons();
+    } catch (err) {
+      console.warn("Failed to reload backup list", err);
+    }
+  }
+
+  document.getElementById('btnRefreshList')?.addEventListener('click', reloadBackupsList);
+
+  // ── Restore Backup Handler ──
+  function bindRestoreButtons() {
+    document.querySelectorAll('.btn-restore-file').forEach(btn => {
+      btn.onclick = async function() {
+        const filename = this.getAttribute('data-file');
+        const confirmMsg = `⚠️ CRITICAL DATABASE RESTORE WARNING ⚠️\n\n` +
+          `You are about to restore the database from:\n"${filename}"\n\n` +
+          `• All current data will be REPLACED with the data in this backup.\n` +
+          `• An automatic safety snapshot of your current database will be saved.\n\n` +
+          `Are you sure you want to proceed with the restoration?`;
+
+        if (!confirm(confirmMsg)) {
+          return;
+        }
+
+        showLoading('Restoring Database', 'Extracting backup archive and replacing database contents. Please do not close this window...');
+
+        try {
+          const resp = await fetch("{% url 'execute_restore' %}", {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-CSRFToken': csrftoken,
+            },
+            body: JSON.stringify({ filename: filename })
+          });
+          const res = await resp.json();
+          hideLoading();
+
+          if (res.success) {
+            alert(`✅ DATABASE RESTORED SUCCESSFULLY!\n\n${res.message}\nDuration: ${res.duration_seconds}s\n\nClick OK to refresh the application.`);
+            location.reload();
+          } else {
+            alert(`❌ RESTORE FAILED:\n\n${res.message || res.error}`);
+          }
+        } catch (err) {
+          hideLoading();
+          alert('Network or server error during restore: ' + err.message);
+        }
+      };
+    });
+  }
+  bindRestoreButtons();
+
+  // ── Delete File Handler ──
+  function bindDeleteButtons() {
+    document.querySelectorAll('.btn-delete-file').forEach(btn => {
+      btn.onclick = async function() {
+        const filename = this.getAttribute('data-file');
+        if (!confirm(`Are you sure you want to permanently delete backup:\n\n${filename}?`)) {
+          return;
+        }
+
+        try {
+          const resp = await fetch("{% url 'delete_backup_file' %}", {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-CSRFToken': csrftoken,
+            },
+            body: JSON.stringify({ filename: filename })
+          });
+          const res = await resp.json();
+          if (res.ok) {
+            await reloadBackupsList();
+          } else {
+            alert(res.error || 'Failed to delete file.');
+          }
+        } catch (err) {
+          alert('Error: ' + err.message);
+        }
+      };
+    });
+  }
+  bindDeleteButtons();
+
+  // ── Test Paths API ──
+  document.getElementById('btnTestPaths')?.addEventListener('click', async () => {
+    const backupDir = document.getElementById('txtBackupDir').value.trim();
+    const mysqlBin = document.getElementById('txtMysqlBin').value.trim();
+    const box = document.getElementById('pathVerificationBox');
+
+    box.style.display = 'block';
+    box.style.background = 'var(--db-bg-canvas)';
+    box.style.border = '1px solid var(--db-border)';
+    box.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Testing directory writability and executable files...';
+
+    try {
+      const resp = await fetch("{% url 'test_paths_api' %}", {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': csrftoken,
+        },
+        body: JSON.stringify({
+          backup_dir: backupDir,
+          mysqldump_bin_dir: mysqlBin,
+        })
+      });
+      const data = await resp.json();
+
+      let html = '<div style="font-weight:700; margin-bottom:8px;">Path Verification Report:</div>';
+
+      // Backup dir
+      if (data.backup_dir.writable) {
+        html += `<div style="color:var(--db-success); margin-bottom:4px;"><i class="fas fa-check-circle mr-1"></i> Backup Folder: <strong>${escapeHtml(data.backup_dir.path)}</strong> is valid &amp; writable.</div>`;
+      } else {
+        html += `<div style="color:var(--db-danger); margin-bottom:4px;"><i class="fas fa-times-circle mr-1"></i> Backup Folder Error: ${escapeHtml(data.backup_dir.error || 'Cannot write to path')}</div>`;
+      }
+
+      // MySQL binary
+      if (data.mysqldump.found) {
+        html += `<div style="color:var(--db-success);"><i class="fas fa-check-circle mr-1"></i> mysqldump.exe: Found at <strong>${escapeHtml(data.mysqldump.resolved_executable)}</strong></div>`;
+      } else {
+        html += `<div style="color:var(--db-warning);"><i class="fas fa-exclamation-triangle mr-1"></i> mysqldump.exe: Not found at specified folder. (Only required if running MySQL)</div>`;
+      }
+
+      box.innerHTML = html;
+    } catch (err) {
+      box.innerHTML = `<span style="color:var(--db-danger);">Error testing paths: ${err.message}</span>`;
+    }
+  });
+
+  // ── Save Settings API ──
+  document.getElementById('btnSaveSettings')?.addEventListener('click', async () => {
+    const backupDir = document.getElementById('txtBackupDir').value.trim();
+    const mysqlBin = document.getElementById('txtMysqlBin').value.trim();
+    const sqliteBin = document.getElementById('txtSqliteBin')?.value.trim() || '';
+
+    if (!backupDir) {
+      alert('Backup directory cannot be empty.');
+      return;
+    }
+
+    try {
+      const resp = await fetch("{% url 'save_settings_api' %}", {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': csrftoken,
+        },
+        body: JSON.stringify({
+          backup_dir: backupDir,
+          mysqldump_bin_dir: mysqlBin,
+          sqlite_bin_dir: sqliteBin,
+        })
+      });
+
+      const res = await resp.json();
+      if (res.ok) {
+        alert(res.message);
+        location.reload();
+      } else {
+        alert(res.error || 'Failed to save settings.');
+      }
+    } catch (err) {
+      alert('Error: ' + err.message);
+    }
+  });
+
+})();
+</script>
+{% endblock %}
+
