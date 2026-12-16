@@ -548,7 +548,12 @@
                         <a href="{% url 'company' %}">Company</a>
                         <a href="{% url 'branch' %}">Branch</a>
                         <a href="{% url 'posterminal' %}">Posterminal / Cash Counter</a>
+
+
+                        {% if 'manage_users' in user_perm_codes %}
                         <a href="{% url 'users' %}">Users</a>
+                        {% endif %}
+
 
                         {% if is_super_user %}
 
@@ -566,22 +571,28 @@
             </nav>
 
             <!-- Sidebar Bottom -->
-            <div class="flex-shrink-0 border-t border-white/[0.06]">
+            <div class="flex-shrink-0 border-t border-white/[0.06]" style='padding-left:10px;'>
+
+                <div> 
                 <!-- Theme trigger -->
-                <button onclick="openThemePanel()" class="nav-item w-full my-1" data-tip="Theme"
-                    style="width:calc(100% - 0.75rem);">
+                <button onclick="openThemePanel()" class="sb-label ml-auto text-[var(--text-sidebar)] hover:text-[var(--text-sidebar-active)] cursor-pointer flex-shrink-0
+                        style=" color:white;" data-tip="Theme"
+                    >
                     <span class="nav-icon"><i class="fa-solid fa-palette"></i></span>
-                    <span class="sb-label ml-2.5">Appearance</span>
+                    {% comment %} <span class="sb-label ml-2.5">Appearance</span> {% endcomment %}
                 </button>
 
-                <!-- User -->
-                <div class="flex items-center h-11 px-2.5 mb-0.5 overflow-hidden">
-                    {% comment %} <img class="sb-user-avatar" src="" alt="User"> {% endcomment %}
-                    <div class="sb-label ml-2.5 min-w-0">
-                        <p  id = 'company-name'></p>
-                        <p class="text-[0.725rem] truncate leading-tight" style="color: var(--text-sidebar); opacity:.7;">
-                            Admin</p>
-                    </div>
+
+
+                {% if is_super_user %}
+                    <!-- In your Settings > Company Policies page -->
+                    <button onclick="openLicenseModal()" class="sb-label ml-auto text-[var(--text-sidebar)] hover:text-[var(--text-sidebar-active)] cursor-pointer flex-shrink-0
+                        style=" color:white;">
+                        <i class="fa-solid fa-key mr-1.5"></i>
+                    </button>
+
+                    {% endif %}
+
 
                     <button onclick="window.IndexDBConfig && window.IndexDBConfig.reload_inventory(this)"
                         title="Refresh Inventory Cache" id="sync_local_inventory"
@@ -590,15 +601,21 @@
                     </button>
 
 
+                </div>
+                <!-- User -->
+                <div class="flex items-center h-11 px-2.5 mb-0.5 overflow-hidden" style='padding:3px;'>
+                    <img class="sb-user-avatar" src="{% static 'images/AlphaTechLogo.png'%}" alt="User" style='background:white;padding:3px;'>
+                    <div class="sb-label ml-2.5 min-w-0">
+                        <p  id = 'company-name'></p>
+                        <p class="text-[0.725rem] truncate leading-tight" style="color: var(--text-sidebar); opacity:.7; padding-bottom:5px;">
+                            Admin</p>
+                    </div>
 
-                    {% if is_super_user %}
-                    <!-- In your Settings > Company Policies page -->
-                    <button onclick="openLicenseModal()" class="sb-label ml-auto text-[var(--text-sidebar)] hover:text-[var(--text-sidebar-active)] cursor-pointer flex-shrink-0
-                        style=" color:white;">
-                        <i class="fa-solid fa-key mr-1.5"></i>
-                    </button>
+                    
 
-                    {% endif %}
+
+
+                    
 
 
 
@@ -846,6 +863,8 @@
                     </a>`
                     ).join('');
                     dropdown.classList.add('open');
+                    focusedIdx = 0;
+                    setFocus(focusedIdx);
                 }
 
                 function close() {

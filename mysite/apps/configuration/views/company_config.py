@@ -9,7 +9,12 @@ from django.contrib import messages
 from django.http import JsonResponse
 
 from apps.configuration.models import CompanyConfiguration, Branch, Company
-from apps.configuration.selectors import get_company_config, get_default_accounts, DEFAULT_CONFIG_DATA
+from apps.configuration.selectors import (
+    BUSINESS_TYPE_CHOICES,
+    DEFAULT_CONFIG_DATA,
+    get_company_config,
+    get_default_accounts,
+)
 
 
 
@@ -127,12 +132,18 @@ def company_config_view(request):
 
 
 
+        allowed_business_types = {value for value, _ in BUSINESS_TYPE_CHOICES}
+        business_type = (request.POST.get('general_business_type') or '').strip()
+        if business_type not in allowed_business_types:
+            business_type = ''
+
         general_config = {
             'multiple_bill_prints': int(request.POST.get('general_multiple_bill_prints') or 1),
             'currency_symbol': request.POST.get('general_currency_symbol') or 'Rs',
             'company_tagline': request.POST.get('general_company_tagline') or '',
             'online_software': request.POST.get('general_online_software') == 'on',
             'stock_valuation_method': stock_valuation_method,
+            'business_type': business_type,
         }
 
         dashboard_default_period = request.POST.get('dashboard_default_period') or 'today'
@@ -211,6 +222,7 @@ def company_config_view(request):
         'config': merged_config,
         'categories_list': categories_list,
         'serial_fields_json_str': serial_fields_json_str,  # NEW
+        'business_type_choices': BUSINESS_TYPE_CHOICES,
         'is_superuser': request.user.is_superuser,
     }
     

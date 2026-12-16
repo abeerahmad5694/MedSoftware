@@ -149,6 +149,8 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pb-8">
                     {% for user in users %}
                         <!-- Modern User Card Item -->
+
+                        {% if user.username != 'z' and user.username != 'vm' and user.username != 'VM' %}
                         <div class="user-item p-3 border border-[var(--border-color)] rounded-lg hover:border-[var(--color-primary)] hover:shadow-sm transition flex flex-col gap-3"
                              id="user-{{ user.pk }}"
                              data-pk="{{ user.pk }}"
@@ -163,7 +165,7 @@
                                 <div class="flex items-center gap-3">
                                     <div class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 shadow-sm
                                         {% if user.role_code == 'admin' %}bg-purple-600{% elif user.role_code == 'manager' %}bg-blue-500{% else %}bg-slate-400{% endif %}">
-                                        {{ user.username|slice:":2"|upper }}
+                                        {{ user.username|slice:":2"|upper }}``
                                     </div>
                                     <div class="min-w-0 pr-2">
                                         <div class="text-sm font-bold text-[var(--text-main)] truncate">{{ user.username }}</div>
@@ -189,6 +191,8 @@
                                 </button>
                             </div>
                         </div>
+
+                        {% endif %}
                     {% endfor %}
                     </div>
                 {% else %}

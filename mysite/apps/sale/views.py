@@ -29,11 +29,27 @@ from apps.users.api.license import save_license
 
 
 
+
+
+
+
+
+from apps.sale.dummy_bakery import create_bakery_dummy_data, clear_bakery_dummy_data
+
+
 from apps.users.api.license import validate_license
 from apps.myledger.services.helpers import get_user_perms
 
 @validate_license
 def sale_page(request):
+    
+    # create_bakery_dummy_data(days=30)     # builds everything and prints a profit summary
+    # create_bakery_dummy_data(reset=True) / # delete old dummy bills and rebuild
+    # clear_bakery_dummy_data()             # only removes the dummy bills and ledger rows
+
+
+
+
 
     # from apps.inventory.services.image_service import cleanup_old_duplicates
     # cleanup_old_duplicates(1,1)

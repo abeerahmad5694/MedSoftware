@@ -1,5 +1,15 @@
 from apps.configuration.models import CompanyConfiguration, DefaultAccounts, Company, Branch
 
+BUSINESS_TYPE_CHOICES = [
+    ('hardware_store', 'Hardware Store'),
+    ('garments', 'Garments'),
+    ('laptops', 'Laptops'),
+    ('mobile', 'Mobile'),
+    ('electric_store', 'Electric Store'),
+    ('bakery', 'Bakery'),
+    ('grocery_store', 'Grocery Store'),
+]
+
 DEFAULT_CONFIG_DATA = {
     'pos': {
         'max_row_discount_percent': 0,
@@ -79,6 +89,7 @@ DEFAULT_CONFIG_DATA = {
         'currency_symbol': 'Rs',
         'company_tagline': '',
         'online_software': True,
+        'business_type': '',
     },
 }
 

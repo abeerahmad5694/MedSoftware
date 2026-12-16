@@ -400,7 +400,7 @@ window.DocumentPrinter = (function () {
                             <select id="print-modal-page-type"></select>
                             <div class="spacer"></div>
                             <button id="print-modal-print-button">Print</button>
-                            <button class="ghost" id="print-modal-close-button">Close</button>
+                            <button class="ghost" id="print-modal-close-button">Close (ESC)</button>
                         </div>
                         <div class="print-modal-page-wrap">
                             <div class="print-modal-page" id="print-modal-page"></div>
@@ -433,51 +433,68 @@ window.DocumentPrinter = (function () {
         overlay.classList.toggle("open", !directprint);
     }
 
-    async function renderIntoModal(pageType) {
-        const options = { ...modalState, pageType };
+    async function renderWithSource(options, pageType, renderSource) {
         let configuration;
         let documentData;
         let html;
         let css = "";
 
-        try {
-            if (options.renderSource === "local") {
-                if (options.dataSource === "server") {
-                    const [bundle, result] = await Promise.all([
-                        getOfflineTemplateBundle(options.documentType, pageType, options),
-                        loadServerDocumentData(options),
-                    ]);
-                    configuration = bundle.configuration;
-                    documentData = result.document_data;
-                    css = bundle.css;
-                    mergeCachedCompanyData(documentData, bundle.companyData);
-                    html = window.OfflineTemplateEngine.renderFromCache(configuration, documentData, bundle.registry);
-                } else {
-                    const bundle = await getOfflineTemplateBundle(options.documentType, pageType, options);
-                    configuration = bundle.configuration;
-                    documentData = mapLocalPayloadToDocumentData(options.payload, options.documentType, options.billNumber);
-                    css = bundle.css;
-                    mergeCachedCompanyData(documentData, bundle.companyData);
-                    html = window.OfflineTemplateEngine.renderFromCache(configuration, documentData, bundle.registry);
-                }
-            } else if (options.dataSource === "server") {
-                const result = await loadServerDocumentData(options);
+        if (renderSource === "local") {
+            if (options.dataSource === "server") {
+                const [bundle, result] = await Promise.all([
+                    getOfflineTemplateBundle(options.documentType, pageType, options),
+                    loadServerDocumentData(options),
+                ]);
+                configuration = bundle.configuration;
                 documentData = result.document_data;
-                configuration = options.configuration || result.template_config || await loadConfiguration(options.documentType, pageType);
-                html = await renderOnServer(configuration, documentData);
+                css = bundle.css;
+                mergeCachedCompanyData(documentData, bundle.companyData);
+                html = window.OfflineTemplateEngine.renderFromCache(configuration, documentData, bundle.registry);
             } else {
-                configuration = options.configuration || await loadConfiguration(options.documentType, pageType);
+                const bundle = await getOfflineTemplateBundle(options.documentType, pageType, options);
+                configuration = bundle.configuration;
                 documentData = mapLocalPayloadToDocumentData(options.payload, options.documentType, options.billNumber);
-                html = await renderOnServer(configuration, documentData);
+                css = bundle.css;
+                mergeCachedCompanyData(documentData, bundle.companyData);
+                html = window.OfflineTemplateEngine.renderFromCache(configuration, documentData, bundle.registry);
+            }
+        } else if (options.dataSource === "server") {
+            const result = await loadServerDocumentData(options);
+            documentData = result.document_data;
+            configuration = options.configuration || result.template_config || await loadConfiguration(options.documentType, pageType);
+            html = await renderOnServer(configuration, documentData);
+        } else {
+            configuration = options.configuration || await loadConfiguration(options.documentType, pageType);
+            documentData = mapLocalPayloadToDocumentData(options.payload, options.documentType, options.billNumber);
+            html = await renderOnServer(configuration, documentData);
+        }
+
+        const overlay = await ensureModal(css, renderSource);
+        return { html, overlay };
+    }
+
+    async function renderIntoModal(pageType) {
+        const options = { ...modalState, pageType };
+
+        try {
+            let rendered;
+            if (options.renderSource === "local") {
+                try {
+                    rendered = await renderWithSource(options, pageType, "local");
+                } catch (localError) {
+                    console.warn("DocumentPrinter: local rendering failed, falling back to server:", localError);
+                    rendered = await renderWithSource(options, pageType, "server");
+                }
+            } else {
+                rendered = await renderWithSource(options, pageType, options.renderSource);
             }
 
-            const overlay = await ensureModal(css, options.renderSource);
             const page = document.getElementById("print-modal-page");
-            page.innerHTML = html;
+            page.innerHTML = rendered.html;
             page.dataset.pageType = pageType;
             document.getElementById("print-modal-page-type").value = pageType;
-            overlay.classList.toggle("open", !options.directprint);
-            return html;
+            rendered.overlay.classList.toggle("open", !options.directprint);
+            return rendered.html;
         } catch (error) {
             showModalError(error, options.directprint);
             throw error;
@@ -496,8 +513,14 @@ window.DocumentPrinter = (function () {
     }
 
     window.addEventListener("keydown", event => {
-        if (event.key === "Escape") closePreviewModal();
-    });
+        if (event.key !== "Escape") return;
+        const overlay = document.getElementById("print-modal-overlay");
+        if (!overlay?.classList.contains("open")) return;
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        closePreviewModal();
+    }, true);
 
     async function printDocument(rawOptions) {
         const options = normalizeOptions(rawOptions);

@@ -1455,6 +1455,26 @@
           </div>
 
           <div class="config-item">
+            <label for="general_business_type">Business Type</label>
+            <select
+              id="general_business_type"
+              name="general_business_type"
+              class="config-input"
+            >
+              {% comment %} <option value="">Select Business Type</option> {% endcomment %}
+              {% for value, label in business_type_choices %}
+              <option
+                value="{{ value }}"
+                {% if config.general.business_type == value %}selected{% endif %}
+              >
+                {{ label }}
+              </option>
+              {% endfor %}
+            </select>
+            <span class="hint">Select the business category for this branch</span>
+          </div>
+
+          <div class="config-item">
             <label>Software Online Mode</label>
             <div class="toggle-switch">
               <input
